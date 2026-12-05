@@ -5,7 +5,7 @@ Added sections: none
 Removed sections: none
 Follow-up TODOs: none
 -->
-# POC Spec Kit + Claude Code Constitution
+# POC Spec Kit + Claude Code + Open Router Constitution
 
 ## Core Principles
 

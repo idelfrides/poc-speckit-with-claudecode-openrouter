@@ -1,4 +1,4 @@
-# Contexto Global do Projeto — POC Spec Kit + Claude Code
+# Contexto Global do Projeto — POC Spec Kit + Claude Code + Open Router
 
 ## Visão Geral
 Este repositório contém uma Prova de Conceito (POC) de um portal web moderno, interativo e didático que ensina como utilizar o **GitHub Spec Kit** com o **Claude Code** para desenvolver sistemas (Spec-Driven Development), incluindo alternativas gratuitas no Brasil em 2026 via **OpenRouter**.
