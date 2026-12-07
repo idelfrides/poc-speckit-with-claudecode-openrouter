@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="favicon.ico">
+  <title>SDD: Spec Kit e Claude Code e OpenRouter</title>
+  <meta name="description" content="Portal interativo que ensina Spec-Driven Development com Spec Kit + Claude Code + OpenRouter, incluindo alternativas gratuitas no Brasil em 2026 via OpenRouter (:free).">
+  <!-- Prevenção de FOUC: aplica o tema salvo imediatamente antes do CSS carregar -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('speckit-design-system') || 'neon-dark-mode';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
+  <!-- Fontes dedicadas por tema (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+<body>
+
+  <!-- Animação de fundo contínua (SKILL.md § Background & Atmosphere) -->
+  <div class="bg-animation"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Barra de progresso de leitura fixa no topo -->
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <!-- Header fixo com navegação mobile-first -->
+  <header>
+    <div class="logo">
+      <a href="#hero"><span class="accent">&lt;/&gt;</span> Spec Kit Guide</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <!-- Links da barra superior (visíveis apenas no desktop) -->
+    <nav class="nav-desktop" id="navDesktop">
+      <a href="#hero">Home</a>
+      <a href="#instalacao">Instalação</a>
+      <a href="#openrouter">OpenRouter</a>
+      <a href="#laboratorio">Laboratório</a>
+      <a href="#matriz">Matriz</a>
+      <a href="autor.html">Sobre o Autor</a>
+      <!-- Seletor de Design System -->
+      <div class="theme-dropdown">
+        <button class="theme-btn" id="themeBtnDesktop" aria-label="Selecionar tema de design" aria-haspopup="true" aria-expanded="false">
+          <span class="chip" aria-hidden="true"></span>
+          <span class="label" id="themeLabelDesktop">Tema</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-dropdown-menu" id="themeMenuDesktop" role="menu" aria-label="Temas de design">
+          <div class="theme-title">Escolha o tema</div>
+          <button class="theme-option" data-theme="neon-dark-mode" role="menuitem">
+            <span class="name">Neon Dark Mode</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span class="badge">Default</span>
+          </button>
+          <button class="theme-option" data-theme="cyber-emerald-neon" role="menuitem">
+            <span class="name">Cyber Emerald Neon</span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+          <button class="theme-option" data-theme="neon-cyan" role="menuitem">
+            <span class="name">Neon Cyan</span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+          <button class="theme-option" data-theme="cyber-salmon-ocean" role="menuitem">
+            <span class="name">Cyber Salmon Ocean</span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+          <button class="theme-option" data-theme="cyber-dark-electric-neon" role="menuitem">
+            <span class="name">Cyber Dark Electric Neon</span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Drawer mobile: irmão direto do header, cobre a tela inteira -->
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+  <nav class="nav-menu" id="navMenu" aria-label="Menu principal">
+    <button class="nav-close" id="navClose" aria-label="Fechar menu">×</button>
+    <a href="#hero">Hero</a>
+    <a href="#instalacao">Instalação</a>
+    <a href="#openrouter">OpenRouter</a>
+    <a href="#laboratorio">Laboratório</a>
+    <a href="#matriz">Matriz</a>
+    <a href="autor.html">Sobre o Autor</a>
+    <!-- Seletor de Design System (mobile) -->
+    <div class="theme-dropdown">
+      <button class="theme-btn" id="themeBtnDrawer" aria-label="Selecionar tema de design" aria-haspopup="true" aria-expanded="false">
+        <span class="chip" aria-hidden="true"></span>
+        <span class="label" id="themeLabelDrawer">Tema</span>
+        <span class="arrow" aria-hidden="true">▾</span>
+      </button>
+      <div class="theme-dropdown-menu" id="themeMenuDrawer" role="menu" aria-label="Temas de design">
+        <div class="theme-title">Escolha o tema</div>
+        <button class="theme-option" data-theme="neon-dark-mode" role="menuitem">
+          <span class="name">Neon Dark Mode</span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-option" data-theme="cyber-emerald-neon" role="menuitem">
+          <span class="name">Cyber Emerald Neon</span>
+          <span class="check" aria-hidden="true">✓</span>
+          <span class="badge">Default</span>
+        </button>
+        <button class="theme-option" data-theme="neon-cyan" role="menuitem">
+          <span class="name">Neon Cyan</span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-option" data-theme="cyber-salmon-ocean" role="menuitem">
+          <span class="name">Cyber Salmon Ocean</span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-option" data-theme="cyber-dark-electric-neon" role="menuitem">
+          <span class="name">Cyber Dark Electric Neon</span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="mainContent">
+
+    <!-- ============ 1. HERO & DIAGRAMA SDD ============ -->
+    <section id="hero" aria-label="Hero e Visão Geral">
+      <div class="hero">
+        <h1>
+          <span class="hero-kicker">Spec-Driven Development (SDD)</span><br>
+          <span class="hero-conector">com</span>
+          <span class="hero-titulo"><br>Spec Kit + Claude Code + OpenRouter</span>
+        </h1>
+        <p class="lead">Aprenda o paradigma Spec-Driven Development (SDD) e descubra por que a combinação Spec Kit + Claude Code reduz alucinações em código, com alternativas gratuitas no Brasil em 2026 via OpenRouter.</p>
+        <a href="#laboratorio" class="btn btn-primary">Explorar o Laboratório</a>
+      </div>
+
+      <div class="section-title">
+        <span class="badge">Fluxo Spec Kit</span>
+        <h2>Fluxo Completo dos Comandos /speckit-*</h2>
+      </div>
+
+      <div class="flow-diagram">
+        <div class="flow-track" id="flowTrack">
+          <div class="flow-step active" data-command="speckit-constitution">
+            <span class="step-number">1</span>
+            <span class="step-name">constitution</span>
+          </div>
+          <div class="flow-connector">→</div>
+          <div class="flow-step" data-command="speckit-specify">
+            <span class="step-number">2</span>
+            <span class="step-name">specify</span>
+          </div>
+          <div class="flow-connector">→</div>
+          <div class="flow-step" data-command="speckit-clarify">
+            <span class="step-number">3</span>
+            <span class="step-name">clarify</span>
+          </div>
+          <div class="flow-connector">→</div>
+          <div class="flow-step" data-command="speckit-plan">
+            <span class="step-number">4</span>
+            <span class="step-name">plan</span>
+          </div>
+          <div class="flow-connector">→</div>
+          <div class="flow-step" data-command="speckit-checklist">
+            <span class="step-number">5</span>
+            <span class="step-name">checklist</span>
+          </div>
+          <div class="flow-connector">→</div>
+          <div class="flow-step" data-command="speckit-tasks">
+            <span class="step-number">6</span>
+            <span class="step-name">tasks</span>
+          </div>
+          <div class="flow-connector">→</div>
+          <div class="flow-step" data-command="speckit-analyze">
+            <span class="step-number">7</span>
+            <span class="step-name">analyze</span>
+          </div>
+          <div class="flow-connector">→</div>
+          <div class="flow-step" data-command="speckit-converge">
+            <span class="step-number">8</span>
+            <span class="step-name">converge</span>
+          </div>
+          <div class="flow-connector">→</div>
+          <div class="flow-step" data-command="speckit-implement">
+            <span class="step-number">9</span>
+            <span class="step-name">implement</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Por que Spec Kit + Claude Code reduz alucinações?</h3>
+        <p>O Spec-Driven Development exige que cada funcionalidade comece como uma especificação (<code>spec.md</code>), seguida de plano (<code>plan.md</code>) e tarefas (<code>tasks.md</code>). O Claude Code lê esses artefatos antes de gerar código, o que limita o escopo e reduz decisões improvisadas — principal fonte de alucinações em IA.</p>
+      </div>
+    </section>
+
+    <!-- ============ 2. GUIA DE INSTALAÇÃO E DEPENDÊNCIAS ============ -->
+    <section id="instalacao" aria-label="Guia de Instalação e Dependências">
+      <div class="section-title">
+        <span class="badge">P2</span>
+        <h2>Guia de Instalação e Dependências</h2>
+      </div>
+
+      <p>Siga este passo a passo para preparar o ambiente. Cada comando tem um botão <strong>Copiar comando</strong> para copiar o snippet para a área de transferência.</p>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>1. Python/uv</h3>
+          <button class="copy-btn" data-copy="curl -LsSf https://astral.sh/uv/install.sh | sh">Copiar comando</button>
+        </div>
+        <div class="code-block">
+          <pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre>
+        </div>
+        <p class="text-muted">Versão de referência: uv 0.5.x — <a href="https://github.com/astral-sh/uv" target="_blank" rel="noopener noreferrer">link oficial</a></p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>2. Git</h3>
+          <button class="copy-btn" data-copy="sudo apt update && sudo apt install -y git">Copiar comando</button>
+        </div>
+        <div class="code-block">
+          <pre><code>sudo apt update && sudo apt install -y git</code></pre>
+        </div>
+        <p class="text-muted">Versão de referência: Git 2.x — <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer">link oficial</a></p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>3. Node.js</h3>
+          <button class="copy-btn" data-copy="curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash - && sudo apt install -y nodejs">Copiar comando</button>
+        </div>
+        <div class="code-block">
+          <pre><code>curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash - && sudo apt install -y nodejs</code></pre>
+        </div>
+        <p class="text-muted">Versão de referência: Node.js 20.x — <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">link oficial</a></p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>4. Claude Code CLI</h3>
+          <button class="copy-btn" data-copy="npm install -g @anthropic-ai/claude-code">Copiar comando</button>
+        </div>
+        <div class="code-block">
+          <pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
+        </div>
+        <p class="text-muted">Versão de referência: Claude Code CLI 1.x — <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">link oficial</a></p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>5. Inicializar o Spec Kit</h3>
+          <button class="copy-btn" data-copy="specify init --here --ai claude">Copiar comando</button>
+        </div>
+        <div class="code-block">
+          <pre><code>specify init --here --ai claude</code></pre>
+        </div>
+        <p class="text-muted">Versão de referência: Spec Kit 1.4.7 — <a href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">link oficial</a></p>
+      </div>
+    </section>
+
+    <!-- ============ 3. OPENROUTER BRASIL 2026 ============ -->
+    <section id="openrouter" aria-label="Setup Gratuito do Claude Code no Brasil via OpenRouter">
+      <div class="section-title">
+        <span class="badge">P2</span>
+        <h2>Claude Code Gratuito no Brasil em 2026 via OpenRouter (:free)</h2>
+      </div>
+
+      <p>Redirecione a base URL da API do Claude Code CLI para a OpenRouter e utilize modelos gratuitos (<code>:free</code>). Configure as variáveis de ambiente abaixo:</p>
+
+      <div class="card">
+        <div class="env-var">
+          <span class="var-name">ANTHROPIC_BASE_URL</span>
+          <span class="var-value">= https://openrouter.ai/api/v1</span>
+          <span class="var-desc">Base URL redirecionada para o OpenRouter</span>
+        </div>
+        <div class="env-var">
+          <span class="var-name">ANTHROPIC_AUTH_TOKEN</span>
+          <span class="var-value">= sk-or-v1-...</span>
+          <span class="var-desc">Token de autenticação da OpenRouter</span>
+        </div>
+        <div class="env-var">
+          <span class="var-name">ANTHROPIC_MODEL</span>
+          <span class="var-value">= nvidia/nemotron-3.5-super-vl:free</span>
+          <span class="var-desc">Modelo gratuito da OpenRouter (:free) — limite de 50 requisições por dia, com renovação da cota às 00:00 UTC.</span>
+        </div>
+        <button class="copy-btn" data-copy="export ANTHROPIC_BASE_URL=https://openrouter.ai/api/v1\nexport ANTHROPIC_AUTH_TOKEN=sk-or-v1-...\nexport ANTHROPIC_MODEL=nvidia/nemotron-3.5-super-vl:free">Copiar configuração</button>
+        <p class="text-muted">Versão de referência: OpenRouter API — <a href="https://openrouter.ai/docs" target="_blank" rel="noopener noreferrer">link oficial</a></p>
+      </div>
+
+      <div class="card">
+        <h3>Boas práticas para rate limits</h3>
+        <ul class="lista-boas-praticas">
+          <li>Prefira modelos <code>:free</code> com menor custo (ex.: <code>nvidia/nemotron-3.5-super-vl:free</code>).</li>
+          <li>Implemente retry com backoff exponencial ao receber HTTP 429.</li>
+          <li>Verifique sua quota na OpenRouter antes de sessões longas.</li>
+          <li>Não faça chamadas concorrentes excessivas em modelos gratuitos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 4. LABORATÓRIO INTERATIVO ============ -->
+    <section id="laboratorio" aria-label="Laboratório Interativo /speckit-*">
+      <div class="section-title">
+        <span class="badge">P3</span>
+        <h2>Laboratório Interativo dos Comandos /speckit-*</h2>
+      </div>
+
+      <p>Selecione cada comando slash para ver o que acontece nos bastidores (quais arquivos <code>.md</code> são criados/lidos em <code>.specify/</code>), exemplos reais de prompts e marcar o progresso salvo em <code>localStorage</code>.</p>
+
+      <div class="lab-controls" id="labControls"></div>
+
+      <div class="lab-detail" id="labDetail">
+        <div class="lab-empty">
+          <p>Selecione um comando acima para explorar os detalhes.</p>
+        </div>
+      </div>
+
+      <div class="rate-limit-msg hidden" id="rateLimitMsg">
+        <p><strong>Rate limit (429) atingido nos modelos gratuitos da OpenRouter.</strong> Aguarde alguns minutos ou tente outro modelo <code>:free</code>.</p>
+        <button class="btn-retry" id="rateLimitRetry">Tentar novamente</button>
+      </div>
+
+      <div class="checklist-progress">
+        <h4>Checklist de Progresso</h4>
+        <div id="checklistContainer"></div>
+      </div>
+    </section>
+
+    <!-- ============ 5. MATRIZ DE TECNOLOGIAS ============ -->
+    <section id="matriz" aria-label="Matriz de Tecnologias, Versões e Links">
+      <div class="section-title">
+        <span class="badge">P3</span>
+        <h2>Matriz de Tecnologias, Versões e Links Oficiais</h2>
+      </div>
+
+      <div class="tech-filters" id="techFilters"></div>
+
+      <div class="tech-grid" id="techGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>Workflow Spec Kit + Claude Code + OpenRouter — Português do Brasil (pt-BR) &middot; 2026</p>
+    <p class="copyright">© 2026 Idelfrides Jorge — Spec Kit + Claude Code + OpenRouter Guide. Todos os direitos reservados.</p>
+    <p>
+      <a href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">GitHub Spec Kit</a>
+      &middot;
+      <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code CLI</a>
+      &middot;
+      <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer">OpenRouter</a>
+    </p>
+  </footer>
+
+  <!-- Botão flutuante "Voltar ao Topo" -->
+  <button class="btn-topo" id="btnTopo" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

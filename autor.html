@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="favicon.ico">
+  <title>Sobre o Autor — Idelfrides Jorge</title>
+  <meta name="description" content="Perfil de Idelfrides Jorge: Engenheiro de Software Backend, formação, experiência, stack técnica e redes profissionais. Portal POC Spec-Driven Development com GitHub Spec Kit + Claude Code.">
+  <!-- Prevenção de FOUC: aplica o tema salvo imediatamente antes do CSS carregar -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('speckit-design-system') || 'neon-dark-mode';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
+  <!-- Fontes dedicadas por tema (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+<body class="autor-page">
+
+  <!-- Fundo escuro sólido e limpo (sem orbs/gradientes brilhantes atrás do texto) -->
+  <div class="bg-animation"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Barra de progresso de leitura fixa no topo -->
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <!-- Header fixo com navegação mobile-first -->
+  <header>
+    <div class="logo">
+      <a href="index.html"><span class="accent">&lt;/&gt;</span> Spec Kit Guide</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <!-- Links da barra superior (visíveis apenas no desktop) -->
+    <nav class="nav-desktop" id="navDesktop">
+      <a href="index.html">Portal principal</a>
+      <a href="#perfil" class="active">Sobre o Autor</a>
+      <!-- Seletor de Design System -->
+      <div class="theme-dropdown">
+        <button class="theme-btn" id="themeBtnDesktop" aria-label="Selecionar tema de design" aria-haspopup="true" aria-expanded="false">
+          <span class="chip" aria-hidden="true"></span>
+          <span class="label" id="themeLabelDesktop">Tema</span>
+          <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="theme-dropdown-menu" id="themeMenuDesktop" role="menu" aria-label="Temas de design">
+          <div class="theme-title">Escolha o tema</div>
+          <button class="theme-option" data-theme="neon-dark-mode" role="menuitem">
+            <span class="name">Neon Dark Mode</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span class="badge">Default</span>
+          </button>
+          <button class="theme-option" data-theme="cyber-emerald-neon" role="menuitem">
+            <span class="name">Cyber Emerald Neon</span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+          <button class="theme-option" data-theme="neon-cyan" role="menuitem">
+            <span class="name">Neon Cyan</span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+          <button class="theme-option" data-theme="cyber-salmon-ocean" role="menuitem">
+            <span class="name">Cyber Salmon Ocean</span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+          <button class="theme-option" data-theme="cyber-dark-electric-neon" role="menuitem">
+            <span class="name">Cyber Dark Electric Neon</span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Drawer mobile: irmão direto do header, cobre a tela inteira -->
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+  <nav class="nav-menu" id="navMenu" aria-label="Menu principal">
+    <button class="nav-close" id="navClose" aria-label="Fechar menu">×</button>
+    <a href="index.html">Portal principal</a>
+    <a href="#perfil" class="active">Sobre o Autor</a>
+    <!-- Seletor de Design System (mobile) -->
+    <div class="theme-dropdown">
+      <button class="theme-btn" id="themeBtnDrawer" aria-label="Selecionar tema de design" aria-haspopup="true" aria-expanded="false">
+        <span class="chip" aria-hidden="true"></span>
+        <span class="label" id="themeLabelDrawer">Tema</span>
+        <span class="arrow" aria-hidden="true">▾</span>
+      </button>
+      <div class="theme-dropdown-menu" id="themeMenuDrawer" role="menu" aria-label="Temas de design">
+        <div class="theme-title">Escolha o tema</div>
+        <button class="theme-option" data-theme="neon-dark-mode" role="menuitem">
+          <span class="name">Neon Dark Mode</span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-option" data-theme="cyber-emerald-neon" role="menuitem">
+          <span class="name">Cyber Emerald Neon</span>
+          <span class="check" aria-hidden="true">✓</span>
+          <span class="badge">Default</span>
+        </button>
+        <button class="theme-option" data-theme="neon-cyan" role="menuitem">
+          <span class="name">Neon Cyan</span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-option" data-theme="cyber-salmon-ocean" role="menuitem">
+          <span class="name">Cyber Salmon Ocean</span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-option" data-theme="cyber-dark-electric-neon" role="menuitem">
+          <span class="name">Cyber Dark Electric Neon</span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="mainContent">
+    <!-- ============ SEÇÃO: SOBRE O AUTOR ============ -->
+    <section id="perfil" aria-label="Perfil do autor">
+      <div class="autor-hero">
+        <img id="autor-foto" src="assets/owner/capa_page_sobre_autor02.png" alt="Foto profissional de Idelfrides Jorge" class="autor-foto">
+        <div class="autor-dados">
+          <h1 id="autor-nome">Idelfrides Jorge</h1>
+          <p class="autor-cargo" id="autor-cargo">Engenheiro de Software Backend — BTG Pactual</p>
+          <div class="autor-bio" id="autor-bio"></div>
+          <div class="autor-meta" id="autor-meta"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Redes e contato</h3>
+        <p class="text-muted">Conecte-se comigo nas redes profissionais abaixo:</p>
+        <div class="socials" id="autor-socials"></div>
+      </div>
+
+      <div class="card">
+        <h3>Stack técnica</h3>
+        <div class="tech-tags" id="autor-stack"></div>
+      </div>
+
+      <div class="card autor-volta">
+        <a href="index.html" class="btn btn-outline">&larr; Voltar ao portal Spec Kit</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>Workflow Spec Kit + Claude Code + OpenRouter — Português do Brasil (pt-BR) &middot; 2026</p>
+    <p class="copyright">© 2026 Idelfrides Jorge — Spec Kit + Claude Code + OpenRouter Guide. Todos os direitos reservados.</p>
+    <p>
+      <a href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">GitHub Spec Kit</a>
+      &middot;
+      <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code CLI</a>
+      &middot;
+      <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer">OpenRouter</a>
+    </p>
+  </footer>
+
+  <!-- Botão flutuante "Voltar ao Topo" -->
+  <button class="btn-topo" id="btnTopo" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

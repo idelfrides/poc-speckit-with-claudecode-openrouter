@@ -42,7 +42,7 @@ poc-speckit-with-claudecode/
 ├── .claude/
 │   ├── settings.json           # Configuração de modelos gratuitos via OpenRouter
 │   └── skills/
-│       └── design-system/
+│       └── design-system-neon-cyan/
 │           └── SKILL.md        # Skill local com regras visuais e tokens de UI/UX
 ├── .specify/
 │   ├── memory/
