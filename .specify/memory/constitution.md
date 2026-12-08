@@ -18,7 +18,7 @@ Cada tecnologia deve ser mantida em um arquivo específico.
 
 ### II. Design System Obrigatório
 
-Toda interface, paleta de cores, tipografia, animações e micro-interações deve seguir estritamente a skill local de design system em `.claude/skills/design-system-neon-cyan` (ler o `SKILL.md` antes de escrever qualquer código visual). Nunca criar estilos genéricos que contrariem a skill.
+Toda interface, paleta de cores, tipografia, animações e micro-interações deve seguir estritamente a skill local de design system em `.claude/skills/design-system-cyber-dark-electric-neon` (ler o `SKILL.md` antes de escrever qualquer código visual). Nunca criar estilos genéricos que contrariem a skill.
 
 **Rationale:** mantém consistência visual e experiência premium (dark mode neon, glassmorphism, contraste, micro-interações) em todo o portal.
 

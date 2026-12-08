@@ -155,7 +155,7 @@ const TECNOLOGIAS = [
   },
   {
     nome: 'Claude Code CLI',
-    versao: '1.x',
+    versao: '2.1.335',
     linkOficial: 'https://claude.com/claude-code',
     categoria: 'CLI de IA'
   },
@@ -163,17 +163,23 @@ const TECNOLOGIAS = [
     nome: 'OpenRouter API',
     versao: 'v1',
     linkOficial: 'https://openrouter.ai/docs',
-    categoria: 'API de IA'
+    categoria: 'API de modelos gratuitos de IA'
   },
   {
-    nome: 'Python/uv',
-    versao: '0.5.x',
+    nome: 'Python',
+    versao: '3.12.13',
+    linkOficial: 'https://www.python.org/',
+    categoria: 'Linguagem de Programação'
+  },
+  {
+    nome: 'uv (Gerenciador de Pacotes e Projetos Python ultrarrápido)',
+    versao: '0.13.12',
     linkOficial: 'https://github.com/astral-sh/uv',
     categoria: 'Gerenciador de Pacotes'
   },
   {
     nome: 'Git',
-    versao: '2.x',
+    versao: '2.34.1',
     linkOficial: 'https://git-scm.com/',
     categoria: 'Controle de Versão'
   },
@@ -202,10 +208,28 @@ const TECNOLOGIAS = [
     categoria: 'Linguagem de Programação'
   },
   {
-    nome: 'GitHub',
+    nome: 'GitHub Pages',
     versao: '—',
     linkOficial: 'https://github.com/',
     categoria: 'Hospedagem'
+  },
+  {
+    nome: 'Linux Ubuntu (jammy)',
+    versao: '22.04.3 LTS',
+    linkOficial: 'https://ubuntu.com/',
+    categoria: 'Sistema Operacional'
+  },
+  {
+    nome: 'Visual Studio Code (VS Code)',
+    versao: '1.149.0 (user setup)',
+    linkOficial: 'https://code.visualstudio.com/',
+    categoria: 'IDE e Terminal'
+  },
+  {
+    nome: 'Terminator (Ubuntu)',
+    versao: '2.1.1',
+    linkOficial: 'https://gnome-terminator.org/',
+    categoria: 'IDE e Terminal'
   }
 ];
 

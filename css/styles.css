@@ -1237,3 +1237,11 @@ section > * {
     font-size: 1.25rem;   /* Aumenta para 20px */
   }
 }
+
+/* ------------ types-instalation Styles ------------ */
+
+.types-instalation {
+  color: rgba(0, 240, 255, 0.8) !important;
+  font-weight: bold;
+  font-size: 1rem;
+}
