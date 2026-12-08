@@ -40,19 +40,18 @@ O portal ensina Spec-Driven Development com GitHub Spec Kit + Claude Code, inclu
 
 **Rationale:** oferece um guia prático, didático e acessível (sem custo) para adoção do Spec-Driven Development no contexto brasileiro.
 
-### VI. Design System Multi-Theme (5 Temas)
+### VI. Design System Único — Cyber Dark Electric Neon
 
-O portal suporta alternância dinâmica de Design System entre 5 temas, com **Neon Dark Mode** como tema padrão (`default`):
+O portal utiliza exclusivamente o design system **Cyber Dark Electric Neon** (`.claude/skills/design-system-cyber-dark-electric-neon/SKILL.md`), sem alternância de temas em tempo de execução.
 
-- `neon-dark-mode` — Padrão/default. Fundo escuro profundo (`#0f172a` / `#000000`) com acentos néon (Electric Blue, Neon Purple, Cyber Pink).
-- `cyber-emerald-neon` — Verde Vívido (`#56FF95`) e Spring Green (`#1FFF93`).
-- `neon-cyan` — Cyan Elétrico (`#00FEFC`) e Azul Executivo (`#1F428C`).
-- `cyber-salmon-ocean` — Abyssal Dark (`#0B0E14`) com ondas oceânicas animadas (`#063A63`) e acentos Salmon vibrantes (`#FF751F`).
-- `cyber-dark-electric-neon` — Cyber Dark Ambient (`#050811`) com acentos Electric Cyan (`#00F0FF`), Emerald (`#10B981`) e Alert Red (`#E30613`).
+- **Canvas:** Cyber Dark Ambient (`#050811`) com malha animada de gradiente (`-45deg`, 18s) sobre `#050811`, `#0a0f1d`, `#0d1b2a`, `#111827`, `#070e17`.
+- **Acento primário:** Electric Cyan (`#00F0FF`) — focal points, estados ativos, focus rings, glow neon.
+- **Acento secundário:** Emerald (`#10B981`) — estados de sucesso/online.
+- **Alerta crítico:** Alert Red (`#E30613`) — CTAs destrutivos, alertas urgentes.
 
-A alternância é persistida em `localStorage` (chave `speckit-design-system`) e aplicada antes do carregamento do CSS para prevenir FOUC. Todo estilo visual reside exclusivamente em `css/styles.css`, mapeado aos tokens de cada tema; nunca há CSS inline em `index.html` ou `autor.html`.
+Todo estilo visual reside exclusivamente em `css/styles.css`, mapeado aos tokens do tema único; nunca há CSS inline em `index.html` ou `autor.html`.
 
-**Rationale:** permite ao usuário escolher a estética visual desejada sem quebrar a consistência de marca, contraste e acessibilidade do portal.
+**Rationale:** mantém consistência visual, contraste elevado e acessibilidade com um único design system cyberpunk dark-mode.
 
 
 ## Conteúdo e Idioma
@@ -75,7 +74,7 @@ As regras abaixo são permanentes e não devem ser revertidas sob qualquer hipó
 
 a) **Nunca inserir CSS inline** em `index.html` ou `autor.html`. Todo estilo (cores, tamanhos de fonte, bordas, brilhos, estados `:hover`/`.active`, temas) reside exclusivamente em `css/styles.css`, mapeado aos tokens de cada Design System.
 
-b) **`<header>` sempre com `z-index: 2000`** e dropdown de temas com **`z-index: 2100`**, acima de qualquer elemento de `<main>`, `.hero`, `.card`, `section` e elementos da página do autor (que usam `position: relative; z-index: 1;`), impedindo sobreposição durante a rolagem.
+b) **`<header>` sempre com `z-index: 2000`**, acima de qualquer elemento de `<main>`, `.hero`, `.card`, `section` e elementos da página do autor (que usam `position: relative; z-index: 1;`), impedindo sobreposição durante a rolagem.
 
 c) **Alto contraste obrigatório** em botões `:hover` e itens `.active`: texto `#FFFFFF` sobre fundos néon escuros/roxos, ou `#0B0E14` sobre fundos cyan/esmeralda claros; nunca texto invisível ou de baixo contraste.
 

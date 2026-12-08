@@ -8,18 +8,11 @@
   <link rel="apple-touch-icon" href="favicon.ico">
   <title>SDD: Spec Kit e Claude Code e OpenRouter</title>
   <meta name="description" content="Portal interativo que ensina Spec-Driven Development com Spec Kit + Claude Code + OpenRouter, incluindo alternativas gratuitas no Brasil em 2026 via OpenRouter (:free).">
-  <!-- Prevenção de FOUC: aplica o tema salvo imediatamente antes do CSS carregar -->
-  <script>
-    (function () {
-      var saved = localStorage.getItem('speckit-design-system') || 'neon-dark-mode';
-      document.documentElement.setAttribute('data-theme', saved);
-    })();
-  </script>
   <!-- Fontes dedicadas por tema (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=34">
 </head>
 <body>
 
@@ -42,44 +35,12 @@
     </button>
     <!-- Links da barra superior (visíveis apenas no desktop) -->
     <nav class="nav-desktop" id="navDesktop">
-      <a href="#hero">Home</a>
+      <a href="#hero" class="active" aria-current="page">Home</a>
       <a href="#instalacao">Instalação</a>
       <a href="#openrouter">OpenRouter</a>
       <a href="#laboratorio">Laboratório</a>
       <a href="#matriz">Matriz</a>
       <a href="autor.html">Sobre o Autor</a>
-      <!-- Seletor de Design System -->
-      <div class="theme-dropdown">
-        <button class="theme-btn" id="themeBtnDesktop" aria-label="Selecionar tema de design" aria-haspopup="true" aria-expanded="false">
-          <span class="chip" aria-hidden="true"></span>
-          <span class="label" id="themeLabelDesktop">Tema</span>
-          <span class="arrow" aria-hidden="true">▾</span>
-        </button>
-        <div class="theme-dropdown-menu" id="themeMenuDesktop" role="menu" aria-label="Temas de design">
-          <div class="theme-title">Escolha o tema</div>
-          <button class="theme-option" data-theme="neon-dark-mode" role="menuitem">
-            <span class="name">Neon Dark Mode</span>
-            <span class="check" aria-hidden="true">✓</span>
-            <span class="badge">Default</span>
-          </button>
-          <button class="theme-option" data-theme="cyber-emerald-neon" role="menuitem">
-            <span class="name">Cyber Emerald Neon</span>
-            <span class="check" aria-hidden="true">✓</span>
-          </button>
-          <button class="theme-option" data-theme="neon-cyan" role="menuitem">
-            <span class="name">Neon Cyan</span>
-            <span class="check" aria-hidden="true">✓</span>
-          </button>
-          <button class="theme-option" data-theme="cyber-salmon-ocean" role="menuitem">
-            <span class="name">Cyber Salmon Ocean</span>
-            <span class="check" aria-hidden="true">✓</span>
-          </button>
-          <button class="theme-option" data-theme="cyber-dark-electric-neon" role="menuitem">
-            <span class="name">Cyber Dark Electric Neon</span>
-            <span class="check" aria-hidden="true">✓</span>
-          </button>
-        </div>
-      </div>
     </nav>
   </header>
 
@@ -93,38 +54,6 @@
     <a href="#laboratorio">Laboratório</a>
     <a href="#matriz">Matriz</a>
     <a href="autor.html">Sobre o Autor</a>
-    <!-- Seletor de Design System (mobile) -->
-    <div class="theme-dropdown">
-      <button class="theme-btn" id="themeBtnDrawer" aria-label="Selecionar tema de design" aria-haspopup="true" aria-expanded="false">
-        <span class="chip" aria-hidden="true"></span>
-        <span class="label" id="themeLabelDrawer">Tema</span>
-        <span class="arrow" aria-hidden="true">▾</span>
-      </button>
-      <div class="theme-dropdown-menu" id="themeMenuDrawer" role="menu" aria-label="Temas de design">
-        <div class="theme-title">Escolha o tema</div>
-        <button class="theme-option" data-theme="neon-dark-mode" role="menuitem">
-          <span class="name">Neon Dark Mode</span>
-          <span class="check" aria-hidden="true">✓</span>
-        </button>
-        <button class="theme-option" data-theme="cyber-emerald-neon" role="menuitem">
-          <span class="name">Cyber Emerald Neon</span>
-          <span class="check" aria-hidden="true">✓</span>
-          <span class="badge">Default</span>
-        </button>
-        <button class="theme-option" data-theme="neon-cyan" role="menuitem">
-          <span class="name">Neon Cyan</span>
-          <span class="check" aria-hidden="true">✓</span>
-        </button>
-        <button class="theme-option" data-theme="cyber-salmon-ocean" role="menuitem">
-          <span class="name">Cyber Salmon Ocean</span>
-          <span class="check" aria-hidden="true">✓</span>
-        </button>
-        <button class="theme-option" data-theme="cyber-dark-electric-neon" role="menuitem">
-          <span class="name">Cyber Dark Electric Neon</span>
-          <span class="check" aria-hidden="true">✓</span>
-        </button>
-      </div>
-    </div>
   </nav>
 
   <main id="mainContent">
@@ -133,8 +62,14 @@
     <section id="hero" aria-label="Hero e Visão Geral">
       <div class="hero">
         <h1>
-          <span class="hero-kicker">Spec-Driven Development (SDD)</span><br>
-          <span class="hero-conector">com</span>
+          <span class="hero-kicker">Spec-Driven Development (<span style="color: #E30613;">SDD</span>)</span><br>
+          <!-- <span style="font-size: 1.25rem; font-weight: 700; color: #10B981">
+            Workflow completo de desenvolvimento com
+          </span> -->
+          <span class="texto-destaque">
+            Workflow completo de desenvolvimento com
+          </span>
+          <!-- <span class="hero-conector">com</span> -->
           <span class="hero-titulo"><br>Spec Kit + Claude Code + OpenRouter</span>
         </h1>
         <p class="lead">Aprenda o paradigma Spec-Driven Development (SDD) e descubra por que a combinação Spec Kit + Claude Code reduz alucinações em código, com alternativas gratuitas no Brasil em 2026 via OpenRouter.</p>
@@ -195,8 +130,12 @@
         </div>
       </div>
 
+      <div class="section-title">
+        <span class="badge">Motivo da combinação</span>
+        <h2>Por que Spec Kit + Claude Code reduz alucinações?</h2>
+      </div>
       <div class="card">
-        <h3>Por que Spec Kit + Claude Code reduz alucinações?</h3>
+        <h3>Por qual motivo a combinação &lt;Spec Kit + Claude Code&gt; reduz alucinações?</h3>
         <p>O Spec-Driven Development exige que cada funcionalidade comece como uma especificação (<code>spec.md</code>), seguida de plano (<code>plan.md</code>) e tarefas (<code>tasks.md</code>). O Claude Code lê esses artefatos antes de gerar código, o que limita o escopo e reduz decisões improvisadas — principal fonte de alucinações em IA.</p>
       </div>
     </section>
@@ -367,6 +306,6 @@
   </button>
 
   <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>

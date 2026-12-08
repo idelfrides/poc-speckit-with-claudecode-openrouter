@@ -10,17 +10,7 @@
 
   // ---------- Constantes ----------
   const STORAGE_KEY = 'speckit_checklist_progress';
-  const TEMA_STORAGE_KEY = 'speckit-design-system';
-  const TEMA_PADRAO = 'neon-dark-mode';
   const FALLBACK_MSG = 'Em breve — conteúdo deste comando será adicionado em uma próxima atualização.';
-
-  const TEMAS = [
-    { id: 'neon-dark-mode', rotulo: 'Neon Dark Mode' },
-    { id: 'cyber-emerald-neon', rotulo: 'Cyber Emerald Neon' },
-    { id: 'neon-cyan', rotulo: 'Neon Cyan' },
-    { id: 'cyber-salmon-ocean', rotulo: 'Cyber Salmon Ocean' },
-    { id: 'cyber-dark-electric-neon', rotulo: 'Cyber Dark Electric Neon' }
-  ];
 
   // ---------- Estado ----------
   let estado = {
@@ -43,12 +33,8 @@
     rateLimitRetry: document.getElementById('rateLimitRetry'),
     techFilters: document.getElementById('techFilters'),
     techGrid: document.getElementById('techGrid'),
-    themeBtnDesktop: document.getElementById('themeBtnDesktop'),
-    themeMenuDesktop: document.getElementById('themeMenuDesktop'),
-    themeLabelDesktop: document.getElementById('themeLabelDesktop'),
-    themeBtnDrawer: document.getElementById('themeBtnDrawer'),
-    themeMenuDrawer: document.getElementById('themeMenuDrawer'),
-    themeLabelDrawer: document.getElementById('themeLabelDrawer')
+    navDesktopLinks: document.querySelectorAll('.nav-desktop a'),
+    navMenuLinks: document.querySelectorAll('.nav-menu a')
   };
 
   // ---------- Inicialização ----------
@@ -64,7 +50,7 @@
     configurarBtnTopo();
     configurarBotoesCopiar();
     configurarRetryRateLimit();
-    configurarSeletorTema();
+    configurarEstadoAtivoNavbar();
     renderizarPaginaAutor();
   }
 
@@ -85,7 +71,6 @@
       els.navMenu.classList.remove('open');
       if (overlay) overlay.classList.remove('open');
       els.hamburger.setAttribute('aria-expanded', 'false');
-      fecharDropdowns();
     }
 
     // Abre/fecha o drawer ao clicar no hamburger
@@ -134,12 +119,13 @@
   function configurarBarraProgresso() {
     if (!els.readingProgress) return;
     const atualizar = () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const altura = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const porcentagem = altura ? (winScroll / altura) * 100 : 0;
-      els.readingProgress.style.width = porcentagem + '%';
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      els.readingProgress.style.width = `${progress}%`;
     };
     window.addEventListener('scroll', atualizar, { passive: true });
+    window.addEventListener('resize', atualizar, { passive: true });
     atualizar();
   }
 
@@ -172,116 +158,6 @@
       btn.textContent = textoOriginal;
       btn.classList.remove('copied');
     }, fallback ? 3500 : 2000);
-  }
-
-  // ---------- Seletor dinâmico de Design System (Multi-Theme) ----------
-
-  function aplicarTema(id) {
-    if (!id || !TEMAS.some(t => t.id === id)) return;
-    document.documentElement.setAttribute('data-theme', id);
-    try {
-      localStorage.setItem(TEMA_STORAGE_KEY, id);
-    } catch (e) {
-      // localStorage indisponível: ignora persistência, mas aplica o tema na sessão
-    }
-    atualizarUITema();
-  }
-
-  function atualizarUITema() {
-    const ativo = document.documentElement.getAttribute('data-theme') || TEMA_PADRAO;
-    const tema = TEMAS.find(t => t.id === ativo) || TEMAS[0];
-
-    [els.themeLabelDesktop, els.themeLabelDrawer].forEach(label => {
-      if (label) label.textContent = tema.rotulo;
-    });
-    [els.themeBtnDesktop, els.themeBtnDrawer].forEach(btn => {
-      if (!btn) return;
-    });
-
-    [els.themeMenuDesktop, els.themeMenuDrawer].forEach(menu => {
-      if (!menu) return;
-      menu.querySelectorAll('.theme-option').forEach(opt => {
-        const isAtivo = opt.getAttribute('data-theme') === ativo;
-        opt.classList.toggle('active', isAtivo);
-        const check = opt.querySelector('.check');
-        if (check) check.style.opacity = isAtivo ? '1' : '0';
-      });
-    });
-  }
-
-  function abrirDropdown(btn, menu) {
-    const aberto = menu.classList.contains('open');
-    [els.themeMenuDesktop, els.themeMenuDrawer].forEach(m => {
-      if (m && m !== menu) m.classList.remove('open');
-    });
-    if (aberto) {
-      menu.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    } else {
-      menu.classList.add('open');
-      btn.setAttribute('aria-expanded', 'true');
-      posicionarMenu(btn, menu);
-    }
-  }
-
-  function posicionarMenu(btn, menu) {
-    if (!btn || !menu) return;
-    const rect = btn.getBoundingClientRect();
-    menu.style.top = (rect.bottom + 6) + 'px';
-    menu.style.left = rect.left + 'px';
-    menu.style.right = 'auto';
-    const maxRight = window.innerWidth - 12;
-    if (rect.left + menu.offsetWidth > maxRight) {
-      menu.style.left = (maxRight - menu.offsetWidth) + 'px';
-    }
-  }
-
-  function fecharDropdowns() {
-    [els.themeMenuDesktop, els.themeMenuDrawer].forEach(m => {
-      if (m) m.classList.remove('open');
-    });
-    [els.themeBtnDesktop, els.themeBtnDrawer].forEach(b => {
-      if (b) b.setAttribute('aria-expanded', 'false');
-    });
-  }
-
-  function configurarSeletorTema() {
-    const botoes = [
-      { btn: els.themeBtnDesktop, menu: els.themeMenuDesktop },
-      { btn: els.themeBtnDrawer, menu: els.themeMenuDrawer }
-    ];
-
-    botoes.forEach(({ btn, menu }) => {
-      if (!btn || !menu) return;
-      btn.addEventListener('click', (event) => {
-        event.stopPropagation();
-        abrirDropdown(btn, menu);
-      });
-      menu.querySelectorAll('.theme-option').forEach(opt => {
-        opt.addEventListener('click', (event) => {
-          event.stopPropagation();
-          const temaId = opt.getAttribute('data-theme');
-          aplicarTema(temaId);
-          fecharDropdowns();
-        });
-      });
-    });
-
-    document.addEventListener('click', (event) => {
-      if (botoes.some(b => b.btn && b.btn.contains(event.target))) return;
-      fecharDropdowns();
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') fecharDropdowns();
-    });
-
-    try {
-      const salvo = localStorage.getItem(TEMA_STORAGE_KEY) || TEMA_PADRAO;
-      aplicarTema(salvo);
-    } catch (e) {
-      aplicarTema(TEMA_PADRAO);
-    }
   }
 
   // ---------- Renderizar fluxo de 9 comandos ----------
@@ -585,6 +461,118 @@ function configurarBtnTopo() {
   btn.addEventListener('click', () => {
     rolarParaTopo(900);
   });
+}
+
+// ---------- Botão flutuante "Voltar ao Topo" ----------
+
+function configurarBtnTopo() {
+  const btn = document.getElementById('btnTopo');
+  if (!btn) return;
+
+  const atualizarVisibilidade = () => {
+    if (window.scrollY > 300) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  };
+
+  window.addEventListener('scroll', atualizarVisibilidade, { passive: true });
+  atualizarVisibilidade();
+
+  btn.addEventListener('click', () => {
+    rolarParaTopo(900);
+  });
+}
+
+// ---------- FEAT-05: Estado Ativo Persistente nos Links da Navbar (Click + Scroll-Spy) ----------
+
+function configurarEstadoAtivoNavbar() {
+  const linksDesktop = els.navDesktopLinks || [];
+  const linksDrawer = els.navMenuLinks || [];
+  const todosLinks = [...linksDesktop, ...linksDrawer];
+
+  if (!todosLinks.length) return;
+
+  // Mapeia cada link para seu ID de seção alvo
+  const linksPorId = {};
+  todosLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const id = href.slice(1);
+      linksPorId[id] = link;
+    }
+  });
+
+  // Remove classe .active de todos os links
+  function removerTodosAtivos() {
+    todosLinks.forEach(link => {
+      link.classList.remove('active');
+      link.removeAttribute('aria-current');
+    });
+  }
+
+  // Ativa o link correspondente ao id da seção
+  function ativarLinkPorId(id) {
+    removerTodosAtivos();
+    const link = linksPorId[id];
+    if (link) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
+  }
+
+  // Click nos links da navbar (desktop e drawer mobile)
+  todosLinks.forEach(link => {
+    link.addEventListener('click', (event) => {
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      event.preventDefault();
+      const id = href.slice(1);
+      ativarLinkPorId(id);
+
+      // Fecha o drawer mobile se estiver aberto
+      if (els.navMenu.classList.contains('open')) {
+        fecharMenu();
+      }
+
+      // Rola suavemente para a seção
+      const alvo = document.getElementById(id);
+      if (alvo) {
+        const alvoY = alvo.getBoundingClientRect().top + window.pageYOffset - alturaHeaderFixa() - 16;
+        rolarParaY(Math.max(0, alvoY), 900);
+      }
+    });
+  });
+
+  // IntersectionObserver para scroll-spy (apenas quando NÃO estamos rolando por clique)
+  let isScrollingByClick = false;
+  let scrollTimeoutId = null;
+
+  const observer = new IntersectionObserver((entries) => {
+    if (isScrollingByClick) return;
+
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        if (id) {
+          ativarLinkPorId(id);
+        }
+      }
+    });
+  }, {
+    root: null,
+    rootMargin: '-10% 0% -80% 0%',
+    threshold: 0
+  });
+
+  // Observa cada seção com id
+  document.querySelectorAll('section[id]').forEach(secao => {
+    observer.observe(secao);
+  });
+
+  // Ativa o primeiro link ao carregar (seção hero)
+  ativarLinkPorId('hero');
 }
 
 // ---------- Página "Sobre o Autor" (renderiza AUTOR de js/data.js) ----------
