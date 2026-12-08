@@ -196,7 +196,7 @@ With multiple developers:
 
 ## Backlog Multi-Theme (Branch `feature/multiTheme`)
 
-O estado atual da branch `feature/multiTheme` contempla os 5 temas oficiais de Design System (`neon-dark-mode` default, `cyber-emerald-neon`, `neon-cyan`, `cyber-salmon-ocean`, `cyber-dark-electric-neon`). O backlog formal de issues e aprimoramentos para a próxima iteração está documentado em `specs/001-spec-drive-portal/ISSUES-MULTI-THEME.md`. Nenhuma alteração de lógica visual deve ser aplicada nesta iteração sem revisão prévia desse documento.
+O estado atual da branch `feature/multiTheme` contempla os 5 temas oficiais de Design System (`neon-dark-mode` default, `cyber-emerald-neon`, `neon-cyan`, `cyber-salmon-ocean`, `cyber-dark-electric-neon`). O backlog formal de issues e aprimoramentos para a próxima iteração está documentado em `specs/001-spec-drive-portal/ISSUES-RELEASE_V100.md`. Nenhuma alteração de lógica visual deve ser aplicada nesta iteração sem revisão prévia desse documento.
 
 ---
 
