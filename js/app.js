@@ -487,6 +487,96 @@ function configurarBtnTopo() {
 
 // ---------- FEAT-05: Estado Ativo Persistente nos Links da Navbar (Click + Scroll-Spy) ----------
 
+// function configurarEstadoAtivoNavbar() {
+//   const linksDesktop = els.navDesktopLinks || [];
+//   const linksDrawer = els.navMenuLinks || [];
+//   const todosLinks = [...linksDesktop, ...linksDrawer];
+
+//   if (!todosLinks.length) return;
+
+//   // Mapeia cada link para seu ID de seção alvo
+//   const linksPorId = {};
+//   todosLinks.forEach(link => {
+//     const href = link.getAttribute('href');
+//     if (href && href.startsWith('#')) {
+//       const id = href.slice(1);
+//       linksPorId[id] = link;
+//     }
+//   });
+
+//   // Remove classe .active de todos os links
+//   function removerTodosAtivos() {
+//     todosLinks.forEach(link => {
+//       link.classList.remove('active');
+//       link.removeAttribute('aria-current');
+//     });
+//   }
+
+//   // Ativa o link correspondente ao id da seção
+//   function ativarLinkPorId(id) {
+//     removerTodosAtivos();
+//     const link = linksPorId[id];
+//     if (link) {
+//       link.classList.add('active');
+//       link.setAttribute('aria-current', 'page');
+//     }
+//   }
+
+//   // Click nos links da navbar (desktop e drawer mobile)
+//   todosLinks.forEach(link => {
+//     link.addEventListener('click', (event) => {
+//       const href = link.getAttribute('href');
+//       if (!href || !href.startsWith('#')) return;
+//       event.preventDefault();
+//       const id = href.slice(1);
+//       ativarLinkPorId(id);
+
+//       // Fecha o drawer mobile se estiver aberto
+//       if (els.navMenu.classList.contains('open')) {
+//         fecharMenu();
+//       }
+
+//       // Rola suavemente para a seção
+//       const alvo = document.getElementById(id);
+//       if (alvo) {
+//         const alvoY = alvo.getBoundingClientRect().top + window.pageYOffset - alturaHeaderFixa() - 16;
+//         rolarParaY(Math.max(0, alvoY), 900);
+//       }
+//     });
+//   });
+
+//   // IntersectionObserver para scroll-spy (apenas quando NÃO estamos rolando por clique)
+//   let isScrollingByClick = false;
+//   let scrollTimeoutId = null;
+
+//   const observer = new IntersectionObserver((entries) => {
+//     if (isScrollingByClick) return;
+
+//     entries.forEach(entry => {
+//       if (entry.isIntersecting) {
+//         const id = entry.target.getAttribute('id');
+//         if (id) {
+//           ativarLinkPorId(id);
+//         }
+//       }
+//     });
+//   }, {
+//     root: null,
+//     rootMargin: '-10% 0% -80% 0%',
+//     threshold: 0
+//   });
+
+//   // Observa cada seção com id
+//   document.querySelectorAll('section[id]').forEach(secao => {
+//     observer.observe(secao);
+//   });
+
+//   // Ativa o primeiro link ao carregar (seção hero)
+//   ativarLinkPorId('hero');
+// }
+
+// ----------- TESTE DO GEMINI  inicio ---------------------
+
 function configurarEstadoAtivoNavbar() {
   const linksDesktop = els.navDesktopLinks || [];
   const linksDrawer = els.navMenuLinks || [];
@@ -494,13 +584,16 @@ function configurarEstadoAtivoNavbar() {
 
   if (!todosLinks.length) return;
 
-  // Mapeia cada link para seu ID de seção alvo
+  // Mapeia cada ID de seção para TODOS os links correspondentes (desktop + drawer mobile)
   const linksPorId = {};
   todosLinks.forEach(link => {
     const href = link.getAttribute('href');
     if (href && href.startsWith('#')) {
       const id = href.slice(1);
-      linksPorId[id] = link;
+      if (!linksPorId[id]) {
+        linksPorId[id] = [];
+      }
+      linksPorId[id].push(link);
     }
   });
 
@@ -512,15 +605,20 @@ function configurarEstadoAtivoNavbar() {
     });
   }
 
-  // Ativa o link correspondente ao id da seção
+  // Ativa simultaneamente os links desktop e mobile do id alvo
   function ativarLinkPorId(id) {
+    const listaLinks = linksPorId[id];
+    if (!listaLinks || !listaLinks.length) return;
     removerTodosAtivos();
-    const link = linksPorId[id];
-    if (link) {
+    listaLinks.forEach(link => {
       link.classList.add('active');
       link.setAttribute('aria-current', 'page');
-    }
+    });
   }
+
+  // Controle de trava para o scroll-spy não atropelar a rolagem por clique
+  let isScrollingByClick = false;
+  let scrollTimeoutId = null;
 
   // Click nos links da navbar (desktop e drawer mobile)
   todosLinks.forEach(link => {
@@ -528,11 +626,21 @@ function configurarEstadoAtivoNavbar() {
       const href = link.getAttribute('href');
       if (!href || !href.startsWith('#')) return;
       event.preventDefault();
+
       const id = href.slice(1);
       ativarLinkPorId(id);
 
+      // Pausa o IntersectionObserver durante a animação de 900ms de rolarParaY
+      isScrollingByClick = true;
+      if (scrollTimeoutId) {
+        clearTimeout(scrollTimeoutId);
+      }
+      scrollTimeoutId = setTimeout(() => {
+        isScrollingByClick = false;
+      }, 1000);
+
       // Fecha o drawer mobile se estiver aberto
-      if (els.navMenu.classList.contains('open')) {
+      if (els.navMenu && els.navMenu.classList.contains('open')) {
         fecharMenu();
       }
 
@@ -545,17 +653,14 @@ function configurarEstadoAtivoNavbar() {
     });
   });
 
-  // IntersectionObserver para scroll-spy (apenas quando NÃO estamos rolando por clique)
-  let isScrollingByClick = false;
-  let scrollTimeoutId = null;
-
+  // IntersectionObserver para scroll-spy (apenas na rolagem manual)
   const observer = new IntersectionObserver((entries) => {
     if (isScrollingByClick) return;
 
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const id = entry.target.getAttribute('id');
-        if (id) {
+        if (id && linksPorId[id]) {
           ativarLinkPorId(id);
         }
       }
@@ -566,14 +671,28 @@ function configurarEstadoAtivoNavbar() {
     threshold: 0
   });
 
-  // Observa cada seção com id
-  document.querySelectorAll('section[id]').forEach(secao => {
-    observer.observe(secao);
+  // Observa todas as seções com id e também #hero (caso seja div/header)
+  document.querySelectorAll('section[id], #hero').forEach(secao => {
+    if (linksPorId[secao.id]) {
+      observer.observe(secao);
+    }
   });
 
-  // Ativa o primeiro link ao carregar (seção hero)
-  ativarLinkPorId('hero');
+  // Ativa o link inicial ao carregar (hero no index.html ou o link ativo já definido no HTML, como em autor.html)
+  if (linksPorId['hero']) {
+    ativarLinkPorId('hero');
+  } else {
+    const linkInicial = todosLinks.find(l => l.classList.contains('active'));
+    if (linkInicial && linkInicial.getAttribute('href')?.startsWith('#')) {
+      ativarLinkPorId(linkInicial.getAttribute('href').slice(1));
+    }
+  }
 }
+
+
+// FIM  TESTE GEMINI ------------------------------------------
+
+
 
 // ---------- Página "Sobre o Autor" (renderiza AUTOR de js/data.js) ----------
 
