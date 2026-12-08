@@ -575,8 +575,6 @@ function configurarBtnTopo() {
 //   ativarLinkPorId('hero');
 // }
 
-// ----------- TESTE DO GEMINI  inicio ---------------------
-
 function configurarEstadoAtivoNavbar() {
   const linksDesktop = els.navDesktopLinks || [];
   const linksDrawer = els.navMenuLinks || [];
@@ -688,10 +686,6 @@ function configurarEstadoAtivoNavbar() {
     }
   }
 }
-
-
-// FIM  TESTE GEMINI ------------------------------------------
-
 
 
 // ---------- Página "Sobre o Autor" (renderiza AUTOR de js/data.js) ----------
