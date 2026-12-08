@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=35">
+  <link rel="stylesheet" href="css/styles.css?v=36">
 </head>
 <body>
 
@@ -63,14 +63,12 @@
       <div class="hero">
         <h1>
           <span class="hero-kicker">Spec-Driven Development (<span style="color: #10B981;">SDD</span>)</span><br>
-          <!-- <span style="font-size: 1.25rem; font-weight: 700; color: #10B981">
-            Workflow completo de desenvolvimento com
-          </span> -->
-          <span class="texto-destaque">
+          <span class="texto-complementar">
             Workflow completo de desenvolvimento com
           </span>
           <!-- <span class="hero-conector">com</span> -->
           <span class="hero-titulo"><br>Spec Kit + Claude Code + OpenRouter</span>
+          <span class="gratuito2026">&lt; 100% Gratuito &gt;</span>
         </h1>
         <p class="lead">Aprenda o paradigma Spec-Driven Development (SDD) e descubra por que a combinação Spec Kit + Claude Code reduz alucinações em código, com alternativas gratuitas no Brasil em 2026 via OpenRouter.</p>
         <a href="#laboratorio" class="btn btn-primary">Explorar o Laboratório</a>
@@ -147,7 +145,42 @@
         <h2>Guia de Instalação e Dependências</h2>
       </div>
 
+      <details class="card sys-req-accordion">
+        <summary class="sys-req-summary">
+          <h3>Requisitos do Sistema</h3>
+          <span class="sys-req-chevron" aria-hidden="true">▾</span>
+          <span class="sys-req-hint">Clique para expandir</span>
+        </summary>
+        <div class="sys-req-body">
+          <div class="sys-req-col">
+            <h4 class="sys-req-col-title sys-req-required">Obrigatórios</h4>
+            <ul class="sys-req-list">
+              <li><span class="sys-req-badge sys-req-ok" aria-hidden="true">✅</span> Python 3.8+</li>
+              <li><span class="sys-req-badge sys-req-ok" aria-hidden="true">✅</span> Git 2.20+</li>
+              <li><span class="sys-req-badge sys-req-ok" aria-hidden="true">✅</span> Internet connection</li>
+            </ul>
+          </div>
+          <div class="sys-req-col">
+            <h4 class="sys-req-col-title sys-req-recommended">Recomendados</h4>
+            <ul class="sys-req-list">
+              <li><span class="sys-req-badge sys-req-ok" aria-hidden="true">✅</span> VS Code or Cursor</li>
+              <li><span class="sys-req-badge sys-req-ok" aria-hidden="true">✅</span> AI Agent subscription</li>
+              <li><span class="sys-req-badge sys-req-ok" aria-hidden="true">✅</span> uv package manager</li>
+            </ul>
+          </div>
+          <div class="sys-req-col">
+            <h4 class="sys-req-col-title sys-req-optional">Opcionais</h4>
+            <ul class="sys-req-list">
+              <li><span class="sys-req-badge sys-req-maybe" aria-hidden="true">🟣</span> Docker</li>
+              <li><span class="sys-req-badge sys-req-maybe" aria-hidden="true">🟣</span> GitHub CLI</li>
+              <li><span class="sys-req-badge sys-req-maybe" aria-hidden="true">🟣</span> Node.js (for web projects)</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+      <br>
       <p>Siga este passo a passo para preparar o ambiente. Caso você já tenha alguma ferramenta instalada, pode pular os passos correspondentes. Cada comando tem um botão <strong>Copiar comando</strong> para copiar o snippet para a área de transferência.</p>
+      <br>
 
       <div class="card">
         <div class="card-header">
@@ -212,16 +245,22 @@
         <div class="code-block">
           <pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
         </div> <br>
-        <p class="types-instalation">Via npm | Requires Node.js 18 or newer.</p>
+        <p class="types-instalation">Via npm | Requer Node.js 18 ou maior.</p>
         <div class="code-block">
           <pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
         </div>
         <p class="text-muted">Versão de referência: Claude Code CLI 1.x — <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">link oficial</a></p>
+        <br>
+        <p>Usar Claude Code com OpenRouter (documentação oficial) >>> 
+          <a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration" target="_blank" rel="noopener noreferrer">
+            link codumentação openrouter
+          </a>
+        </p>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h3>6. Inicializar o Spec Kit</h3>
+          <h3>6. Instalar e Inicializar o Spec Kit</h3>
           <button class="copy-btn" data-copy="specify init --here --ai claude">Copiar comando</button>
         </div>
 

@@ -2,8 +2,8 @@
 
 **Branch**: `feature/single-theme-release`
 **Data**: 2026-12-07
-**Status**: Todos os 7 bugs resolvidos. 5 features resolvidas (FEAT-01 a FEAT-05), 2 features em validação (FEAT-06 e FEAT-07).
-**Contexto**: Este documento registra os 7 bugs e 7 aprimoramentos futuros identificados na auditoria de consistência multi-tema do portal POC Spec Kit + Claude Code + OpenRouter. Todos os 7 bugs estão **RESOLVIDOS** na branch `feature/single-theme-release`; os 5 aprimoramentos futuros (FEAT-01 a FEAT-05) estão **RESOLVIDOS**; o 6º aprimoramento (FEAT-06) e o 7º aprimoramento (FEAT-07) estão **[EM VALIDAÇÃO]**.
+**Status**: Todos os 7 bugs resolvidos. 5 features resolvidas (FEAT-01 a FEAT-05), 3 features em validação (FEAT-06, FEAT-07 e FEAT-08).
+**Contexto**: Este documento registra os 7 bugs e 8 aprimoramentos futuros identificados na auditoria de consistência multi-tema do portal POC Spec Kit + Claude Code + OpenRouter. Todos os 7 bugs estão **RESOLVIDOS** na branch `feature/single-theme-release`; os 5 aprimoramentos futuros (FEAT-01 a FEAT-05) estão **RESOLVIDOS**; o 6º (FEAT-06), 7º (FEAT-07) e 8º (FEAT-08) aprimoramentos estão **[EM VALIDAÇÃO]**.
 
 ---
 
@@ -160,7 +160,14 @@
 - **Status:** [EM VALIDAÇÃO] — `VARIAVEIS_AMBIENTE_OPENROUTER` sincronizada com `.claude/settings.json`; card `#openrouter` com cabeçalho padronizado (título à esquerda, botão "Copiar configuração" alinhado ao topo direito) e DOM listando todas as 8 variáveis/modelos com `.var-name`, `.var-value` e `.var-desc`.
 - **Descrição:** A seção **3. OpenRouter Brasil 2026** (`#openrouter` em `index.html`) e os dados em `js/data.js` foram atualizados para incluir todas as variáveis e modelos configurados em `.claude/settings.json` (`ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_MODEL`, `ANTHROPIC_DEFAULT_SONNET_MODEL`, `ANTHROPIC_DEFAULT_OPUS_MODEL`, `ANTHROPIC_DEFAULT_HAIKU_MODEL`, `ANTHROPIC_SMALL_FAST_MODEL`, `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY`), com descrições claras em português e placeholder `sk-or-v1-...` no token. O botão **Copiar configuração** agora expõe no `data-copy` todos os `export ...` completos, copiáveis de uma só vez. O cabeçalho do card segue o mesmo padrão dos cards de instalação (ex.: `1. Python/uv`).
 - **Critério de Aceite:** Todas as 8 variáveis/modelos de `.claude/settings.json` listadas em `VARIAVEIS_AMBIENTE_OPENROUTER` e renderizadas no card `#openrouter`; o botão copia todos os `export ...` de uma vez; sem estouro horizontal em `360px` (`.card-header` em coluna no mobile, `.env-var` empilhado); versões de cache-busting incrementadas em `index.html` (`css/styles.css?v=35`, `js/data.js?v=1`).
-- **FEAT-01 a FEAT-06:** mantidas intactas, sem alterações em `js/app.js` (incluindo `configurarEstadoAtivoNavbar`).
+- **FEAT-01 a FEAT-07:** mantidas intactas, sem alterações em `js/app.js` (incluindo `configurarEstadoAtivoNavbar`).
+
+### FEAT-08 — Accordion de Requisitos do Sistema na seção de instalação — [EM VALIDAÇÃO]
+
+- **Arquivos Afetados:** `index.html`, `css/styles.css`, `specs/001-spec-drive-portal/ISSUES-MULTI-THEME.md`
+- **Status:** [EM VALIDAÇÃO] — bloco colapsável `<details class="card sys-req-accordion">` inserido em `#instalacao`, imediatamente após o `<div class="section-title">` e antes do parágrafo introdutório, iniciando fechado (sem atributo `open`).
+- **Descrição:** Novo componente de accordion "Requisitos do Sistema" com `<summary class="sys-req-summary">` contendo `<h3>Requisitos do Sistema</h3>`, chevron `▾` que rotaciona ao abrir (`details[open]`) e dica "Clique para expandir". O corpo expansível `<div class="sys-req-body">` organiza uma grade responsiva de 3 colunas no desktop (`repeat(3, 1fr)`) e 1 coluna no mobile (`360px`), com colunas `Required` (#EF4444), `Recommended` (#10B981) e `Optional` (#F59E0B), itens com badges ✅ (verde esmeralda) e 🟣 (lilás suave). Estilização isolada exclusivamente com novas regras prefixadas `.sys-req-*` ao final de `css/styles.css`, sem alterar regras das FEAT-01 a FEAT-07, sem JavaScript e sem estouro horizontal em `360px`.
+- **Critério de Aceite:** Accordion fechado por padrão, chevron rotaciona ao expandir, grade de 3 colunas no desktop e 1 coluna no mobile, cores e badges conforme especificado, sem estouro horizontal em `360px`, e cache-busting do CSS incrementado (`css/styles.css?v=36`).
 
 ---
 
@@ -169,7 +176,7 @@
 ## Observações
 
 - Este documento é um **backlog formal**. Todos os 7 bugs (BUG-01 a BUG-07) estão **RESOLVIDOS** na branch `feature/single-theme-release`.
-- Os 7 aprimoramentos futuros (FEAT-01 a FEAT-07): **5 resolvidos** (FEAT-01, FEAT-02, FEAT-03, FEAT-04, FEAT-05) e **2 em validação** (FEAT-06, FEAT-07) para a próxima iteração.
+- Os 8 aprimoramentos futuros (FEAT-01 a FEAT-08): **5 resolvidos** (FEAT-01, FEAT-02, FEAT-03, FEAT-04, FEAT-05) e **3 em validação** (FEAT-06, FEAT-07, FEAT-08) para a próxima iteração.
 - Após revisão deste backlog, a branch `feature/single-theme-release` poderá ser submetida para commit e a versão final de tema único poderá ser preparada para o GitHub Pages.
 
 ## Modularização de CSS — Página `autor.html`

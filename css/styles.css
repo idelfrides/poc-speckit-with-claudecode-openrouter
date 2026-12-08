@@ -1213,6 +1213,116 @@ section > * {
   .flow-step .step-name { font-size: 0.875rem; }
 }
 
+/* ---------- FEAT-08: Requisitos do Sistema (accordion) ---------- */
+.sys-req-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+  width: 100%;
+  cursor: pointer;
+  list-style: none;
+  padding: 0.75rem 0;
+}
+
+.sys-req-summary::-webkit-details-marker {
+  display: none;
+}
+
+.sys-req-summary h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1.1rem, 3vw, 1.3rem);
+  font-weight: 700;
+}
+
+.sys-req-summary .sys-req-chevron {
+  font-size: 0.9rem;
+  color: var(--accent-primary);
+  transition: transform var(--transition);
+  display: inline-block;
+}
+
+.sys-req-summary .sys-req-hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+details[open] > .sys-req-summary .sys-req-chevron {
+  transform: rotate(180deg);
+}
+
+.sys-req-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1rem 0 0.75rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+@media (min-width: 768px) {
+  .sys-req-body {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sys-req-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sys-req-col-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sys-req-col-title.sys-req-required {
+  color: #EF4444;
+}
+
+.sys-req-col-title.sys-req-recommended {
+  color: var(--accent-secondary);
+}
+
+.sys-req-col-title.sys-req-optional {
+  color: #F59E0B;
+}
+
+.sys-req-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sys-req-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.sys-req-badge {
+  font-size: 0.9rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.sys-req-badge.sys-req-ok {
+  color: #10B981;
+}
+
+.sys-req-badge.sys-req-maybe {
+  color: #c084fc;
+}
+
 /* ---------- Preferência de movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -1224,16 +1334,16 @@ section > * {
   .bg-animation { animation: none; }
 }
 
-.texto-destaque {
+.texto-complementar {
   font-size: 1rem;    /* Tamanho padrão para celulares (16px) */
   font-weight: 700;
-  color: #10B981;
+  color: #10B981;  /* Verde */
   line-height: 1.4;   /* Melhora o espaçamento se o texto quebrar linha no celular */
 }
 
 /* A partir de 768px (tablets e computadores) */
 @media (min-width: 768px) {
-  .texto-destaque {
+  .texto-complementar {
     font-size: 1.25rem;   /* Aumenta para 20px */
   }
 }
@@ -1244,4 +1354,9 @@ section > * {
   color: rgba(0, 240, 255, 0.8) !important;
   font-weight: bold;
   font-size: 1rem;
+}
+  
+.gratuito2026 {
+  color: #F59E0B !important; /* Laranja */
+  display: inline-block;
 }
