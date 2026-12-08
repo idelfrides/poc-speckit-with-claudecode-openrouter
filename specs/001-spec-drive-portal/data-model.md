@@ -72,6 +72,19 @@ Configuração para execução gratuita do Claude Code CLI via OpenRouter.
 - `nome` único entre as variáveis listadas.
 - `linkOficial` deve ser uma URL válida (http/https).
 
+### Instâncias de VariavelAmbiente implementadas (OpenRouter)
+
+| nome | valorExemplo | descricao | linkOficial |
+|------|-------------|-----------|-------------|
+| `ANTHROPIC_BASE_URL` | `https://openrouter.ai/api` | URL base da API do Claude Code CLI redirecionada para a OpenRouter | `https://openrouter.ai/docs` |
+| `ANTHROPIC_AUTH_TOKEN` | `sk-or-v1-...` | Token de autenticação da OpenRouter | `https://openrouter.ai/docs` |
+| `ANTHROPIC_MODEL` | `nvidia/nemotron-3.5-super-vl:free` | Modelo principal gratuito (:free) | `https://openrouter.ai/models` |
+| `ANTHROPIC_DEFAULT_SONNET_MODEL` | `nvidia/nemotron-3.5-super-vl:free` | Modelo padrão mapeado para o tier Sonnet (:free) | `https://openrouter.ai/models` |
+| `ANTHROPIC_DEFAULT_OPUS_MODEL` | `nvidia/nemotron-3-ultra-550b-a55b:free` | Modelo de alta capacidade mapeado para o tier Opus (:free) | `https://openrouter.ai/models` |
+| `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `scaledown/toolcall:free` | Modelo rápido otimizado para tool calls no tier Haiku (:free) | `https://openrouter.ai/models` |
+| `ANTHROPIC_SMALL_FAST_MODEL` | `scaledown/toolcall:free` | Modelo auxiliar leve para tarefas rápidas em segundo plano (:free) | `https://openrouter.ai/models` |
+| `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` | `1` | Habilita descoberta automática de modelos no gateway da OpenRouter | `https://docs.anthropic.com/claude-code` |
+
 ---
 
 ### 4. Tecnologia

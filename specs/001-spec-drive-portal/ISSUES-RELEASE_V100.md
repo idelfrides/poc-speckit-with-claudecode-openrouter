@@ -182,6 +182,6 @@
 - Os estilos específicos da página `autor.html` foram extraídos de `css/styles.css` para o novo arquivo `css/autor_style.css`.
 - Todos os seletores exclusivos do autor (`.autor-page`, `.autor-capa`, `.autor-foto-link`, `.autor-foto`, `.autor-dados`, `#autor-nome`, `.autor-cargo`, `.autor-bio`, `.autor-meta`, `.socials`, `.tech-tags`, `.autor-volta`, `footer .copyright`, `.btn-social`, e media queries associadas) foram movidos para `css/autor_style.css`.
 - O arquivo `css/autor_style.css` consome exclusivamente os tokens `:root` definidos em `css/styles.css` (não duplica variáveis).
-- `index.html` carrega apenas `css/styles.css?v=22`.
-- `autor.html` carrega `css/styles.css?v=22` primeiro, seguido de `css/autor_style.css?v=1`.
+- `index.html` carrega `css/styles.css?v=36` e `js/data.js?v=1`.
+- `autor.html` carrega `css/styles.css?v=36` primeiro, seguido de `css/autor_style.css?v=1`.
 - Zero variáveis CSS órfãs; layout e responsividade mobile (360px) validados.

@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-05
 
-**Status**: Draft
+**Status**: Released (v1.0.0)
 
 **Input**: User description: "Desenvolva a especificação funcional de um site interativo, moderno e didático cujo tema central é: "Como utilizar o GitHub Spec Kit com Claude Code para desenvolver sistemas". O site deve conter as seguintes seções e funcionalidades interativas: 1. Hero Section & Visão Geral: Explicação clara do paradigma Spec-Driven Development (SDD), por que usar Spec Kit + Claude Code evita alucinações em código e um diagrama visual interativo do fluxo completo (/speckit-constitution -> /speckit-specify -> /speckit-clarify -> /speckit-plan -> /speckit-checklist -> /speckit-tasks -> /speckit-analyze -> /speckit-converge -> /speckit-implement). 2. Guia de Instalação e Dependências: Passo a passo completo com botões de "Copiar comando" para instalar Python/uv, Git, Node.js, Claude Code CLI e inicializar o Spec Kit (`specify init --here --ai claude`). 3. Alternativas Gratuitas para Claude Code no Brasil em 2026: Guia prático mostrando como rodar o Claude Code CLI gratuitamente no Brasil em 2026 redirecionando a base URL da API (`ANTHROPIC_BASE_URL`) para o OpenRouter utilizando modelos gratuitos (`:free`), incluindo exemplo real de configuração de variáveis de ambiente (`ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_MODEL`) e boas práticas para lidar com rate limits. 4. Laboratório Interativo do Fluxo Spec Kit: Um explorador clicável onde o usuário seleciona cada comando slash (`/speckit-*`), vê o que acontece nos bastidores (quais arquivos `.md` são criados/lidos em `.specify/`), visualiza exemplos reais de prompts e pode marcar um checklist de progresso salvo no `localStorage`. 5. Matriz de Tecnologias, Versões e Links: Tabela/cards documentando todas as ferramentas abordadas e usadas na própria construção do site (GitHub Spec Kit, Claude Code CLI, OpenRouter API, Python/uv, Node.js, HTML5, CSS3, JS ES6+, GitHub) com versões de referência e links oficiais."
 
@@ -134,7 +134,7 @@ O visitante acessa a Matriz de Tecnologias, Versões e Links e consulta, para ca
 - O ambiente de instalação suporta Python/uv, Git e Node.js; as versões exatas de cada ferramenta são documentadas na Matriz de Tecnologias.
 - A persistência de progresso utiliza exclusivamente `localStorage` do navegador, sem backend.
 - Todo o conteúdo do portal está em Português do Brasil (pt-BR).
-- O design visual segue a skill local de design system em `.claude/skills/design-system-neon-cyan`.
+- O design visual segue a skill local de design system em `.claude/skills/design-system-cyber-dark-electric-neon`.
 
 ## Clarifications
 

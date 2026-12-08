@@ -8,7 +8,7 @@
 
 ## Summary
 
-Portal web estático, interativo e didático que ensina Spec-Driven Development (SDD) com GitHub Spec Kit + Claude Code, incluindo alternativas gratuitas no Brasil em 2026 via OpenRouter. O portal é construído exclusivamente com HTML5 semântico, CSS3 (Grid, Flexbox, Custom Properties) e JavaScript Vanilla (ES6+), sem frameworks, bundlers, banco de dados ou backend. Toda persistência de estado usa `localStorage`. O design segue a skill local de design system (Neon Cyan) em `.claude/skills/design-system-neon-cyan/`. O deploy é uma estrutura estática na raiz do repositório pronta para GitHub Pages.
+Portal web estático, interativo e didático que ensina Spec-Driven Development (SDD) com GitHub Spec Kit + Claude Code, incluindo alternativas gratuitas no Brasil em 2026 via OpenRouter. O portal é construído exclusivamente com HTML5 semântico, CSS3 (Grid, Flexbox, Custom Properties) e JavaScript Vanilla (ES6+), sem frameworks, bundlers, banco de dados ou backend. Toda persistência de estado usa `localStorage`. O design segue a skill local de design system (Cyber Dark Electric Neon) em `.claude/skills/design-system-cyber-dark-electric-neon/`. O deploy é uma estrutura estática na raiz do repositório pronta para GitHub Pages.
 
 ## Technical Context
 
@@ -71,12 +71,14 @@ Estrutura adotada: **Single project (DEFAULT)**, adaptado para site estático ed
 
 ```text
 # Repositório raiz (deploy estático no GitHub Pages)
-index.html              # Página única com todas as 5 seções (semântico, pt-BR)
+index.html              # Página única com as 5 seções principais (semântico, pt-BR)
+autor.html              # Página dedicada "Sobre o Autor" (perfil profissional)
 css/
-└── styles.css          # Design system Dark Mode Neon (variáveis CSS, grid/flexbox, mobile-first)
+├── styles.css          # Design system Cyber Dark Electric Neon (variáveis CSS, grid/flexbox, mobile-first)
+└── autor_style.css     # Estilos específicos da página do autor (tokens herdados de styles.css)
 js/
-└── data.js             # Dados estáticos: comandos /speckit-*, matriz de tecnologias, variáveis de ambiente, exemplos de prompts
-└── app.js              # Lógica Vanilla ES6+: navegação mobile-first, barra de progresso, botões copiar, laboratório interativo, localStorage
+├── data.js             # Dados estáticos: comandos /speckit-*, matriz de tecnologias, variáveis de ambiente OpenRouter, exemplos de prompts
+└── app.js              # Lógica Vanilla ES6+: navegação mobile-first, barra de progresso, botões copiar, laboratório interativo, localStorage, scroll-spy
 ```
 
 **Structure Decision**: Single project (DEFAULT). A aplicação é um site estático de uma única página (`index.html`) com CSS e JS divididos em dois arquivos (`styles.css`, `data.js`, `app.js`). Não há backend, não há separação frontend/backend, não há mobile nativo. Todas as tecnologias citadas no site são mantidas em arquivos específicos (princípio I da constitution, item "Cada tecnologia deve ser mantida em um arquivo específico").
