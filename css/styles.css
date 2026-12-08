@@ -519,7 +519,8 @@ p {
 
 .copy-btn {
   background: var(--bg-elevated-dark);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  /* border: 1px solid rgba(255, 255, 255, 0.05); */
+  border: 2px solid rgba(16, 185, 129, 0.3);
   color: var(--text-primary);
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-tag);

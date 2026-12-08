@@ -65,7 +65,7 @@
 
 .autor-foto-link {
   display: block;
-  border: 1px solid rgba(0, 240, 255, 0.22);
+  border: 3px solid rgba(0, 240, 255, 0.22);
   border-radius: var(--radius-card);
   overflow: hidden;
   transition: var(--transition);
@@ -75,7 +75,7 @@
 
 .autor-foto-link:hover {
   border-color: var(--accent-primary);
-  box-shadow: 0 0 18px var(--shadow-glow);
+  box-shadow: 0 0 68px var(--shadow-glow);
 }
 
 .autor-foto {

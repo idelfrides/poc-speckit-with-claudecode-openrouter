@@ -96,8 +96,8 @@ const COMANDOS_SPECKIT = [
 const VARIAVEIS_AMBIENTE_OPENROUTER = [
   {
     nome: 'ANTHROPIC_BASE_URL',
-    valorExemplo: 'https://openrouter.ai/api/v1',
-    descricao: 'Base URL da API redirecionada para o OpenRouter, permitindo uso gratuito com modelos :free.',
+    valorExemplo: 'https://openrouter.ai/api',
+    descricao: 'URL base da API do Claude Code CLI redirecionada para a OpenRouter, permitindo uso gratuito com modelos :free.',
     linkOficial: 'https://openrouter.ai/docs'
   },
   {
@@ -109,8 +109,38 @@ const VARIAVEIS_AMBIENTE_OPENROUTER = [
   {
     nome: 'ANTHROPIC_MODEL',
     valorExemplo: 'nvidia/nemotron-3.5-super-vl:free',
-    descricao: 'Modelo gratuito da OpenRouter (:free). Limite de 50 requisições por dia, com renovação da cota às 00:00 UTC.',
+    descricao: 'Modelo principal gratuito (:free) da OpenRouter. Limite de 50 requisições por dia, com renovação da cota às 00:00 UTC.',
     linkOficial: 'https://openrouter.ai/models'
+  },
+  {
+    nome: 'ANTHROPIC_DEFAULT_SONNET_MODEL',
+    valorExemplo: 'nvidia/nemotron-3.5-super-vl:free',
+    descricao: 'Modelo padrão mapeado para o tier Sonnet do Claude Code via OpenRouter (:free).',
+    linkOficial: 'https://openrouter.ai/models'
+  },
+  {
+    nome: 'ANTHROPIC_DEFAULT_OPUS_MODEL',
+    valorExemplo: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+    descricao: 'Modelo de alta capacidade mapeado para o tier Opus do Claude Code via OpenRouter (:free).',
+    linkOficial: 'https://openrouter.ai/models'
+  },
+  {
+    nome: 'ANTHROPIC_DEFAULT_HAIKU_MODEL',
+    valorExemplo: 'scaledown/toolcall:free',
+    descricao: 'Modelo rápido otimizado para tool calls no tier Haiku do Claude Code via OpenRouter (:free).',
+    linkOficial: 'https://openrouter.ai/models'
+  },
+  {
+    nome: 'ANTHROPIC_SMALL_FAST_MODEL',
+    valorExemplo: 'scaledown/toolcall:free',
+    descricao: 'Modelo auxiliar leve para tarefas rápidas em segundo plano do Claude Code via OpenRouter (:free).',
+    linkOficial: 'https://openrouter.ai/models'
+  },
+  {
+    nome: 'CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY',
+    valorExemplo: '1',
+    descricao: 'Habilita a descoberta automática de modelos no gateway da OpenRouter pelo Claude Code CLI.',
+    linkOficial: 'https://docs.anthropic.com/claude-code'
   }
 ];
 

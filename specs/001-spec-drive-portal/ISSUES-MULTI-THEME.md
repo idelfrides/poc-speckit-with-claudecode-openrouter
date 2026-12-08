@@ -2,8 +2,8 @@
 
 **Branch**: `feature/single-theme-release`
 **Data**: 2026-12-07
-**Status**: Todos os 7 bugs resolvidos. 5 features resolvidas (FEAT-01 a FEAT-05), 1 feature em validação (FEAT-06).
-**Contexto**: Este documento registra os 7 bugs e 6 aprimoramentos futuros identificados na auditoria de consistência multi-tema do portal POC Spec Kit + Claude Code + OpenRouter. Todos os 7 bugs estão **RESOLVIDOS** na branch `feature/single-theme-release`; os 5 aprimoramentos futuros (FEAT-01 a FEAT-05) estão **RESOLVIDOS**; o 6º aprimoramento (FEAT-06) está **[EM VALIDAÇÃO]**.
+**Status**: Todos os 7 bugs resolvidos. 5 features resolvidas (FEAT-01 a FEAT-05), 2 features em validação (FEAT-06 e FEAT-07).
+**Contexto**: Este documento registra os 7 bugs e 7 aprimoramentos futuros identificados na auditoria de consistência multi-tema do portal POC Spec Kit + Claude Code + OpenRouter. Todos os 7 bugs estão **RESOLVIDOS** na branch `feature/single-theme-release`; os 5 aprimoramentos futuros (FEAT-01 a FEAT-05) estão **RESOLVIDOS**; o 6º aprimoramento (FEAT-06) e o 7º aprimoramento (FEAT-07) estão **[EM VALIDAÇÃO]**.
 
 ---
 
@@ -154,6 +154,14 @@
 - **Descrição:** O container `.hero` e o card `.lab-detail` recebem a mesma borda neutra (`border: 1px solid rgba(0, 240, 255, 0.22)`), `border-radius: var(--radius-card)`, `transition: var(--transition)` e efeito de `:hover` com `border-color: var(--accent-primary)` e `box-shadow: 0 0 18px var(--shadow-glow)`, idêntico aos cards da seção Guia de Instalação e Dependências.
 - **Critério de Aceite:** Ambos os contêineres exibem borda neutra visível em ciano elétrico (`rgba(0, 240, 255, 0.22)`) e respondem ao `:hover` com realce luminoso dos cards, sem deslocar elementos internos, sem interferir nos botões/checkboxes internos e sem causar estouro horizontal no mobile (`360px`).
 
+### FEAT-07 — Atualizar variáveis de ambiente OpenRouter e padronizar card de configuração — [EM VALIDAÇÃO]
+
+- **Arquivos Afetados:** `js/data.js`, `index.html`, `css/styles.css`, `specs/001-spec-drive-portal/ISSUES-MULTI-THEME.md`
+- **Status:** [EM VALIDAÇÃO] — `VARIAVEIS_AMBIENTE_OPENROUTER` sincronizada com `.claude/settings.json`; card `#openrouter` com cabeçalho padronizado (título à esquerda, botão "Copiar configuração" alinhado ao topo direito) e DOM listando todas as 8 variáveis/modelos com `.var-name`, `.var-value` e `.var-desc`.
+- **Descrição:** A seção **3. OpenRouter Brasil 2026** (`#openrouter` em `index.html`) e os dados em `js/data.js` foram atualizados para incluir todas as variáveis e modelos configurados em `.claude/settings.json` (`ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_MODEL`, `ANTHROPIC_DEFAULT_SONNET_MODEL`, `ANTHROPIC_DEFAULT_OPUS_MODEL`, `ANTHROPIC_DEFAULT_HAIKU_MODEL`, `ANTHROPIC_SMALL_FAST_MODEL`, `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY`), com descrições claras em português e placeholder `sk-or-v1-...` no token. O botão **Copiar configuração** agora expõe no `data-copy` todos os `export ...` completos, copiáveis de uma só vez. O cabeçalho do card segue o mesmo padrão dos cards de instalação (ex.: `1. Python/uv`).
+- **Critério de Aceite:** Todas as 8 variáveis/modelos de `.claude/settings.json` listadas em `VARIAVEIS_AMBIENTE_OPENROUTER` e renderizadas no card `#openrouter`; o botão copia todos os `export ...` de uma vez; sem estouro horizontal em `360px` (`.card-header` em coluna no mobile, `.env-var` empilhado); versões de cache-busting incrementadas em `index.html` (`css/styles.css?v=35`, `js/data.js?v=1`).
+- **FEAT-01 a FEAT-06:** mantidas intactas, sem alterações em `js/app.js` (incluindo `configurarEstadoAtivoNavbar`).
+
 ---
 
 ## Observações
@@ -161,7 +169,7 @@
 ## Observações
 
 - Este documento é um **backlog formal**. Todos os 7 bugs (BUG-01 a BUG-07) estão **RESOLVIDOS** na branch `feature/single-theme-release`.
-- Os 6 aprimoramentos futuros (FEAT-01 a FEAT-06): **5 resolvidos** (FEAT-01, FEAT-02, FEAT-03, FEAT-04, FEAT-05) e **1 em validação** (FEAT-06) para a próxima iteração.
+- Os 7 aprimoramentos futuros (FEAT-01 a FEAT-07): **5 resolvidos** (FEAT-01, FEAT-02, FEAT-03, FEAT-04, FEAT-05) e **2 em validação** (FEAT-06, FEAT-07) para a próxima iteração.
 - Após revisão deste backlog, a branch `feature/single-theme-release` poderá ser submetida para commit e a versão final de tema único poderá ser preparada para o GitHub Pages.
 
 ## Modularização de CSS — Página `autor.html`

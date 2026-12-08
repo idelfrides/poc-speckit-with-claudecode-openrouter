@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=34">
+  <link rel="stylesheet" href="css/styles.css?v=35">
 </head>
 <body>
 
@@ -215,32 +215,77 @@
       <p>Redirecione a base URL da API do Claude Code CLI para a OpenRouter e utilize modelos gratuitos (<code>:free</code>). Configure as variáveis de ambiente abaixo:</p>
 
       <div class="card">
+        <div class="card-header">
+          <h3>Variáveis de Ambiente do OpenRouter (.claude/settings.json)</h3>
+          <button class="copy-btn" data-copy="export ANTHROPIC_BASE_URL=https://openrouter.ai/api
+export ANTHROPIC_AUTH_TOKEN=sk-or-v1-...
+export ANTHROPIC_MODEL=nvidia/nemotron-3.5-super-vl:free
+export ANTHROPIC_DEFAULT_SONNET_MODEL=nvidia/nemotron-3.5-super-vl:free
+export ANTHROPIC_DEFAULT_OPUS_MODEL=nvidia/nemotron-3-ultra-550b-a55b:free
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=scaledown/toolcall:free
+export ANTHROPIC_SMALL_FAST_MODEL=scaledown/toolcall:free
+export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1">Copiar configuração</button>
+        </div>
         <div class="env-var">
           <span class="var-name">ANTHROPIC_BASE_URL</span>
-          <span class="var-value">= https://openrouter.ai/api/v1</span>
-          <span class="var-desc">Base URL redirecionada para o OpenRouter</span>
+          <span class="var-value">= https://openrouter.ai/api</span>
+          <span class="var-desc">URL base da API do Claude Code CLI redirecionada para a OpenRouter (:free).</span>
         </div>
         <div class="env-var">
           <span class="var-name">ANTHROPIC_AUTH_TOKEN</span>
           <span class="var-value">= sk-or-v1-...</span>
-          <span class="var-desc">Token de autenticação da OpenRouter</span>
+          <span class="var-desc">Token de autenticação da OpenRouter obtido no painel da plataforma.</span>
         </div>
         <div class="env-var">
           <span class="var-name">ANTHROPIC_MODEL</span>
           <span class="var-value">= nvidia/nemotron-3.5-super-vl:free</span>
-          <span class="var-desc">Modelo gratuito da OpenRouter (:free) — limite de 50 requisições por dia, com renovação da cota às 00:00 UTC.</span>
+          <span class="var-desc">Modelo principal gratuito (:free) — limite de 50 requisições por dia, com renovação da cota às 00:00 UTC.</span>
         </div>
-        <button class="copy-btn" data-copy="export ANTHROPIC_BASE_URL=https://openrouter.ai/api/v1\nexport ANTHROPIC_AUTH_TOKEN=sk-or-v1-...\nexport ANTHROPIC_MODEL=nvidia/nemotron-3.5-super-vl:free">Copiar configuração</button>
+        <div class="env-var">
+          <span class="var-name">ANTHROPIC_DEFAULT_SONNET_MODEL</span>
+          <span class="var-value">= nvidia/nemotron-3.5-super-vl:free</span>
+          <span class="var-desc">Modelo padrão mapeado para o tier Sonnet (:free).</span>
+        </div>
+        <div class="env-var">
+          <span class="var-name">ANTHROPIC_DEFAULT_OPUS_MODEL</span>
+          <span class="var-value">= nvidia/nemotron-3-ultra-550b-a55b:free</span>
+          <span class="var-desc">Modelo de alta capacidade mapeado para o tier Opus (:free).</span>
+        </div>
+        <div class="env-var">
+          <span class="var-name">ANTHROPIC_DEFAULT_HAIKU_MODEL</span>
+          <span class="var-value">= scaledown/toolcall:free</span>
+          <span class="var-desc">Modelo rápido otimizado para tool calls no tier Haiku (:free).</span>
+        </div>
+        <div class="env-var">
+          <span class="var-name">ANTHROPIC_SMALL_FAST_MODEL</span>
+          <span class="var-value">= scaledown/toolcall:free</span>
+          <span class="var-desc">Modelo auxiliar leve para tarefas rápidas em segundo plano (:free).</span>
+        </div>
+        <div class="env-var">
+          <span class="var-name">CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY</span>
+          <span class="var-value">= 1</span>
+          <span class="var-desc">Habilita descoberta automática de modelos no gateway OpenRouter.</span>
+        </div>
         <p class="text-muted">Versão de referência: OpenRouter API — <a href="https://openrouter.ai/docs" target="_blank" rel="noopener noreferrer">link oficial</a></p>
       </div>
 
+      <div class="section-title">
+        <span class="badge">P3</span>
+        <h3>Boas práticas para rate limits e segurança</h3>
+      </div>
       <div class="card">
-        <h3>Boas práticas para rate limits</h3>
         <ul class="lista-boas-praticas">
           <li>Prefira modelos <code>:free</code> com menor custo (ex.: <code>nvidia/nemotron-3.5-super-vl:free</code>).</li>
           <li>Implemente retry com backoff exponencial ao receber HTTP 429.</li>
           <li>Verifique sua quota na OpenRouter antes de sessões longas.</li>
           <li>Não faça chamadas concorrentes excessivas em modelos gratuitos.</li>
+          <li>Não faça chamadas concorrentes excessivas em modelos gratuitos.</li>
+          <li>
+            Crie contas gratuitas alternativas do OpenRouter para alternar em caso de atingir o limit diário de chamadas gratuitas (eu precisei criar 3 contas).
+          </li>
+          <li>
+            Em hipótese alguma exponha ou envie suas chaves de API de OpenRouter diretamente no ambiente em que outros possam acessar, sempre utilize variáveis de ambiente seguras.
+          </li>
         </ul>
       </div>
     </section>
@@ -248,8 +293,8 @@
     <!-- ============ 4. LABORATÓRIO INTERATIVO ============ -->
     <section id="laboratorio" aria-label="Laboratório Interativo /speckit-*">
       <div class="section-title">
-        <span class="badge">P3</span>
-        <h2>Laboratório Interativo dos Comandos /speckit-*</h2>
+        <span class="badge">P2</span>
+        <h2>Laboratório Interativo dos Comandos  <span style="color: #E30613;">/speckit-*</span></h2>
       </div>
 
       <p>Selecione cada comando slash para ver o que acontece nos bastidores (quais arquivos <code>.md</code> são criados/lidos em <code>.specify/</code>), exemplos reais de prompts e marcar o progresso salvo em <code>localStorage</code>.</p>
@@ -305,7 +350,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
 
-  <script src="js/data.js"></script>
+  <script src="js/data.js?v=1"></script>
   <script src="js/app.js?v=2"></script>
 </body>
 </html>
