@@ -236,7 +236,7 @@ const AUTOR = {
     { rotulo: 'GitHub', url: 'https://github.com/idelfrides', icone: 'github' },
     { rotulo: 'Currículo Lattes', url: 'https://busca-cv-lattes.cnpq.br/curriculo/6216477938332199', icone: 'lattes' }
   ],
-  stack: ['Backend', 'APIs REST', 'Sistemas distribuídos', 'Cloud', 'Git', 'Spec-Driven Development', 'Claude Code', 'OpenRouter']
+  stack: ['Backend ( Python, .NET/C# )', 'APIs REST', 'Sistemas distribuídos', 'Cloud', 'Git', 'Spec-Driven Development', 'Claude Code', 'Gen AI', 'OpenRouter']
 };
 
 // Dados para exportação/global (usados por js/app.js)
