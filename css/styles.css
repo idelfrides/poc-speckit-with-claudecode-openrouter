@@ -1138,34 +1138,130 @@ a.btn-primary:focus-visible {
   margin-bottom: 0.75rem;
 }
 
+/* ---------- Card Painel de Progresso (FEAT-14) ---------- */
+.checklist-progress.progress-panel {
+  background: rgba(10, 17, 32, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.12), inset 0 0 12px rgba(16, 185, 129, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.checklist-progress.progress-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  pointer-events: none;
+}
+
+.checklist-progress.progress-panel .checklist-header {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.checklist-progress.progress-panel .checklist-header h4 {
+  color: var(--accent-primary);
+  margin-bottom: 0;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.checklist-progress.progress-panel .btn-checklist-toggle {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-badge);
+  background: var(--bg-canvas);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.checklist-progress.progress-panel .btn-checklist-toggle:hover {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  box-shadow: 0 0 16px var(--shadow-glow);
+}
+
+/* Estado "Desmarcar Tudo" — Âmbar Neon dentro do painel de progresso (especificidade suficiente para não ser sobrescrito) */
+.checklist-progress.progress-panel .btn-checklist-toggle[data-estado="desmarcar"] {
+  background: transparent;
+  border-color: var(--accent-warning);
+  color: var(--accent-warning);
+  box-shadow: none;
+}
+
+.checklist-progress.progress-panel .btn-checklist-toggle[data-estado="desmarcar"]:hover {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: var(--accent-warning);
+  color: var(--accent-warning);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
+}
+
+/* Linha de item da checklist com hover e separação sutil */
 .checklist-item {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.5rem 0;
+  padding: 0.6rem 0.75rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: var(--transition);
+  border-radius: var(--radius-tag);
+  margin: 0.15rem 0;
 }
 
 .checklist-item:last-child {
   border-bottom: none;
 }
 
+.checklist-item:hover {
+  background: rgba(0, 240, 255, 0.04);
+}
+
 .checklist-item input[type="checkbox"] {
   width: 1.125rem;
   height: 1.125rem;
-  accent-color: var(--accent-primary);
+  accent-color: var(--accent-secondary);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .checklist-item label {
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: 1rem;
+  font-weight: 500;
   cursor: pointer;
+  flex: 1;
+  line-height: 1.3;
+}
+
+@media (max-width: 767px) {
+  .checklist-item label {
+    font-size: 0.95rem;
+  }
 }
 
 .checklist-item label.checked {
-  color: var(--accent-alert);
-  text-decoration: line-through;
+  color: var(--accent-secondary);
+  text-decoration: none;
+}
+
+.checklist-item label.checked::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: var(--accent-secondary);
+  bottom: 0.15rem;
+  left: 0;
+  opacity: 0.35;
 }
 
 /* ---------- Botão Marcar Tudo / Desmarcar Tudo da Checklist (FEAT-10) ---------- */

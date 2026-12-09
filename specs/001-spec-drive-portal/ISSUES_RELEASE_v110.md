@@ -87,6 +87,21 @@ A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
   - Identidade visual *Cyber Dark Electric Neon* mantida (borda e texto ciano `#00F0FF`);
   - Nenhuma quebra nas funcionalidades já validadas (FEAT-09 a FEAT-11, BUG-02 e BUG-03).
 
+### FEAT-14 — Acabamento visual e tipografia da Checklist de Progresso — [CONCLUÍDO na branch `feature/melhorias_v1`]
+
+- **Prioridade:** Baixa
+- **Arquivos Afetados:** `index.html`, `css/styles.css`
+- **Contexto / Problema Observado:** O card da Checklist de Progresso tinha o mesmo acabamento dos cards técnicos comuns, com itens de pequeno tamanho (`0.85rem`) e estado concluído destacado em vermelho (`--accent-alert`) de baixo contraste sobre o fundo escuro, prejudicando a legibilidade e a identidade de painel de acompanhamento.
+- **Especificação da Solução:** Envolver a Checklist de Progresso em um card glassmórfico (`rgba(10, 17, 32, 0.85)`, `border-radius`, `padding` confortável, `box-shadow` ambiente suave), diferenciado com acento duplo Ciano Neon (`#00F0FF`) + Verde Esmeralda Neon (`#10B981`), borda sutil em gradiente ciano/esmeralda translúcido, destaque no cabeçalho com título e contador, e micro-interação `:hover` nas linhas de item. Aumentar a tipografia dos rótulos dos comandos para `1rem` em desktop e `0.95rem` em mobile (`font-weight: 500`, espaçamento entre checkbox e texto). O estado marcado (`checked`) usa destaque claro em verde esmeralda neon (`#10B981`), substituindo o vermelho de baixo contraste por esmeralda/ciano-esmeralda legível sobre fundo escuro.
+- **Critérios de Aceitação:**
+  - Checklist de Progresso envolvida em card glassmórfico diferenciado dos cards técnicos comuns;
+  - Rótulos dos comandos em `1rem` (desktop) e `0.95rem` (mobile), `font-weight: 500`, espaçamento confortável entre checkbox e texto;
+  - Linhas de item com `padding`, separação sutil, transição suave e `:hover` com destaque de fundo translúcido;
+  - Estado `checked` destacado em verde esmeralda neon (`#10B981`), legível sobre fundo escuro, sem vermelho de baixo contraste;
+  - Cabeçalho com título, contador `Progresso: X/9` e botão `Marcar Tudo / Desmarcar Tudo` com destaque visual;
+  - Responsividade limpa entre `360px` e `1440px+`;
+  - Nenhuma quebra nas funcionalidades já validadas (FEAT-09 a FEAT-13, BUG-02 e BUG-03).
+
 ---
 
 ## 🐛 Bugs Registrados (v1.1.0)
