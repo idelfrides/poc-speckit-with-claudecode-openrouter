@@ -1,4 +1,3 @@
-
 <div align="center">
 
 <p align="center">
@@ -16,9 +15,6 @@
 [![stack](https://img.shields.io/badge/stack-HTML5%20%C2%B7%20CSS3%20%C2%B7%20JS%20Vanilla-cyan)](https://github.com/idelfrides/speckit-with-claudecode-openrouter)
 
 🇧🇷 **Português do Brasil (pt-BR)**
-
-
-<!-- [Sobre o Guia](#-sobre-o-guia) · [Recursos da v1.0.0](#principais-recursos-da-aplicação) · [Stack Técnica e Arquitetura](#-stack-técnica-e-arquitetura) · [Estrutura do Repositório](#-estrutura-do-repositório) · [Configurar o Claude Code com OpenRouter](#-como-configurar-e-executar-localmente) · [Fluxo de Trabalho com Spec Kit](#-fluxo-de-trabalho-com-spec-kit-executado-nesta-release-v1-0-0) · [Referências Oficiais](#-referências-oficiais) · [Deploy no GitHub Pages](#-deploy-no-github-pages) · [Licença](./LICENSE) -->
 
 </div>
 
