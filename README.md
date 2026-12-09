@@ -15,12 +15,26 @@
 [![deploy](https://img.shields.io/badge/deploy-GitHub%20Pages-blue)](https://idelfrides.github.io/speckit-with-claudecode-openrouter/)
 [![stack](https://img.shields.io/badge/stack-HTML5%20%C2%B7%20CSS3%20%C2%B7%20JS%20Vanilla-cyan)](https://github.com/idelfrides/speckit-with-claudecode-openrouter)
 
+🇧🇷 **Português do Brasil (pt-BR)**
+
+
+<!-- [Sobre o Guia](#-sobre-o-guia) · [Recursos da v1.0.0](#principais-recursos-da-aplicação) · [Stack Técnica e Arquitetura](#-stack-técnica-e-arquitetura) · [Estrutura do Repositório](#-estrutura-do-repositório) · [Configurar o Claude Code com OpenRouter](#-como-configurar-e-executar-localmente) · [Fluxo de Trabalho com Spec Kit](#-fluxo-de-trabalho-com-spec-kit-executado-nesta-release-v1-0-0) · [Referências Oficiais](#-referências-oficiais) · [Deploy no GitHub Pages](#-deploy-no-github-pages) · [Licença](./LICENSE) -->
+
+</div>
 
 ---
 
-[Sobre o Guia](#-sobre-o-guia) · [Arquitetura](#-stack-técnica-e-arquitetura) · [Setup Gratuito OpenRouter](#-configurar-o-claude-code-com-openRouter(gratuito)) · [Estrutura do Projeto](#-estrutura-do-repositório) · [Licença](LICENSE)
+## 📑 Sumário
 
-</div>
+- 📖 [Sobre o Guia](#-sobre-o-guia)
+  - 🚀 [Principais Recursos da Aplicação](#principais-recursos-da-aplicação)
+- 🛠️ [Stack Técnica e Arquitetura](#️-stack-técnica-e-arquitetura)
+- 📁 [Estrutura do Repositório](#-estrutura-do-repositório)
+- ⚙️ [Como Configurar e Executar Localmente](#️-como-configurar-e-executar-localmente)
+- 🔄 [Fluxo de Trabalho com Spec Kit](#-fluxo-de-trabalho-com-spec-kit-executado-nesta-release-v100)
+- 🚀 [Deploy no GitHub Pages](#-deploy-no-github-pages)
+- 🔗 [Referências Oficiais](#-referências-oficiais)
+- 📄 [Licença](#-licença)
 
 ---
 
@@ -57,29 +71,38 @@ A aplicação foi projetada sob o princípio de **simplicidade e deploy estátic
 ## 📁 Estrutura do Repositório
 
 ```text
-poc-speckit-with-claudecode/
+speckit-with-claudecode-openrouter/
 ├── .claude/
-│   ├── settings.json           # Configuração de modelos gratuitos via OpenRouter
-│   └── skills/
-│       └── design-system-neon-cyan/
-│           └── SKILL.md        # Skill local com regras visuais e tokens de UI/UX
+│   ├── settings.json           # Placeholders e modelos :free versionados (OpenRouter)
+│   └── skills/                 # Skills locais (ex.: design-system-cyber-dark-electric-neon)
 ├── .specify/
 │   ├── memory/
-│   │   └── constitution.md     # Princípios inegociáveis do projeto
+│   │   └── constitution.md     # Constituição do projeto (Princípios I–VI)
 │   ├── scripts/                # Automação interna do Spec Kit
 │   └── templates/              # Templates de especificação, plano e tarefas
+├── assets/                     # Recursos estáticos do portal (imagens, ícones)
 ├── css/
-│   └── styles.css              # Estilos Mobile-First baseados na skill de design
+│   ├── styles.css              # Design system Cyber Dark Electric Neon + componentes
+│   └── autor_style.css         # Estilos específicos de autor.html
 ├── js/
-│   ├── data.js                 # Dados estruturados dos comandos, ferramentas e links
-│   └── app.js                  # Lógica interativa, cópia de snippets e localStorage
-├── CLAUDE.md                   # Memória persistente global do projeto para o Claude Code
-├── index.html                  # Página principal da aplicação
-└── README.md                   # Documentação principal do repositório
-
+│   ├── app.js                  # Lógica interativa, clipboard, matriz, localStorage e scroll-spy
+│   └── data.js                 # Fonte única de verdade: comandos, matriz, variáveis OpenRouter
+├── specs/
+│   └── 001-spec-drive-portal/
+│       ├── spec.md
+│       ├── plan.md
+│       ├── tasks.md
+│       ├── data-model.md
+│       └── ISSUES-RELEASE_V100.md
+├── autor.html                  # Página "Sobre o Autor" (coluna única centralizada)
+├── CLAUDE.md                   # Memória persistente do projeto para o Claude Code
+├── favicon.ico                 # Ícone do site
+├── index.html                  # Página principal (Hero, Instalação, OpenRouter, Laboratório, Matriz)
+├── LICENSE                     # Licença MIT
+└── README.md                   # Este arquivo (documentação principal)
 ```
 
-*(Nota: O diretório local `EXPERIMENTS/` está listado no `.gitignore` para testes isolados de rascunho).*
+*(Nota: `.claude/settings.local.json`, a pasta `EXPERIMENTS/` e outros arquivos locais com dados sensíveis estão protegidos pelo `.gitignore` e nunca são versionados.)*
 
 ---
 
@@ -98,8 +121,8 @@ Certifique-se de ter instalados em seu ambiente (Linux/WSL, macOS ou Windows):
 ### 2. Clonar o Repositório
 
 ```bash
-git clone [https://github.com/SEU-USUARIO/speckit-with-claudecode.git](https://github.com/SEU-USUARIO/poc-speckit-with-claudecode.git)
-cd poc-speckit-with-claudecode
+git clone [https://github.com/SEU-USUARIO/speckit-with-claudecode-openrouter.git](https://github.com/SEU-USUARIO/speckit-with-claudecode-openrouter.git)
+cd speckit-with-claudecode-openrouter
 
 ```
 
@@ -138,9 +161,19 @@ python3 -m http.server 8080
 
 ```
 
+## 🚀 Deploy no GitHub Pages
+
+O portal é 100% estático (HTML, CSS e JavaScript Vanilla), sem backend, sem banco de dados e sem step de build, estando pronto para publicação direta no **GitHub Pages**:
+
+1. Faça push do código para o branch `main` do repositório [idelfrides/speckit-with-claudecode-openrouter](https://github.com/idelfrides/speckit-with-claudecode-openrouter).
+2. No GitHub, acesse **Settings > Pages** e selecione o branch de origem (ex.: `main`, pasta `/root`).
+3. O site fica disponível em: https://idelfrides.github.io/speckit-with-claudecode-openrouter/
+
+Não é necessário instalar dependências no servidor; basta servir o `index.html` da raiz do repositório.
+
 ---
 
-## 🔄 Fluxo de Trabalho com Spec Kit Executado nesta POC
+## 🔄 Fluxo de Trabalho com Spec Kit Executado nesta Release v1.0.0
 
 A construção do código segue rigorosamente a sequência de comandos slash do GitHub Spec Kit:
 
@@ -163,6 +196,8 @@ A construção do código segue rigorosamente a sequência de comandos slash do 
 * [OpenRouter Models & API](https://openrouter.ai/models)
 * [uv — Python Package & Project Manager](https://docs.astral.sh/uv/)
 
-```
+---
 
-```
+## 📄 Licença
+
+Este projeto está licenciado sob a **Licença MIT**. Veja o arquivo [LICENSE](./LICENSE) para os termos completos.
