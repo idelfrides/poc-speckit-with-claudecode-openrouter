@@ -216,4 +216,4 @@ O **Spec Kit Guide** segue em evolução contínua para oferecer uma experiênci
 ## 📄 Licença
 
 
-Este projeto está licenciado sob a **Licença MIT**. Veja o arquivo [LICENSE](./LICENSE) para os termos completos.
+Este projeto está licenciado sob a **Licença MIT**. Veja o arquivo [MIT LICENSE](./LICENSE) para os termos completos.
