@@ -5,7 +5,8 @@
     <img src="https://raw.githubusercontent.com/idelfrides/portfolio-assets/main/images/SKCCOPGuide_Logo.png" alt="Spec Kit + Claude Code + OpenRouter Guide Logon" width="200" height="200" title="Spec Kit + Claude Code + OpenRouter Guide" />
 </p>
 
-# Spec Kit Guide — Desenvolvimento Orientado a Especificações com IA
+# Spec Kit + Claude Code + OpenRouter Guide 
+  ```Desenvolvimento Orientado a Especificações com IA```
 
 ***Guia prático para desenvolvedores e entusiastas criarem software de forma rápida, profissional, eficiente e com o menor custo possível usando Spec Kit, Claude Code e OpenRouter (:free).***
 
@@ -14,7 +15,10 @@
 [![deploy](https://img.shields.io/badge/deploy-GitHub%20Pages-blue)](https://idelfrides.github.io/speckit-with-claudecode-openrouter/)
 [![stack](https://img.shields.io/badge/stack-HTML5%20%C2%B7%20CSS3%20%C2%B7%20JS%20Vanilla-cyan)](https://github.com/idelfrides/speckit-with-claudecode-openrouter)
 
-[Sobre o Guia](#-sobre-o-guia) · [Arquitetura](#-arquitetura-e-stack) · [Setup Gratuito OpenRouter](#-setup-gratuito-openrouter-brasil-2026) · [Estrutura do Projeto](#-estrutura-do-repositório) · [Licença](#-licença)
+
+---
+
+[Sobre o Guia](#-sobre-o-guia) · [Arquitetura](#-stack-técnica-e-arquitetura) · [Setup Gratuito OpenRouter](#-configurar-o-claude-code-com-openRouter(gratuito)) · [Estrutura do Projeto](#-estrutura-do-repositório) · [Licença](LICENSE)
 
 </div>
 
@@ -22,7 +26,7 @@
 
 ## 📖 Sobre o Guia
 
-O **Spec Kit Guide** é um portal interativo em português (`pt-BR`) dedicado ao **Spec-Driven Development (SDD)**, mostrando na prática como estruturar ideias e requisitos em especificações claras, planos técnicos e código auditável utilizando o **GitHub Spec Kit**, o **Claude Code CLI** e modelos gratuitos (`:free`) da **OpenRouter** — democratizando a engenharia de software assistida por IA sem custos de assinatura de API.
+O **Spec Kit + Claude Code + OpenRouter Guide** é um portal interativo em português (`pt-BR`) dedicado ao **Spec-Driven Development (SDD)**, mostrando na prática como estruturar ideias e requisitos em especificações claras, planos técnicos e código auditável utilizando o **GitHub Spec Kit**, o **Claude Code CLI** e modelos gratuitos (`:free`) da **OpenRouter** — democratizando a engenharia de software assistida por IA sem custos de assinatura de API.
 
 ---
 
@@ -94,7 +98,7 @@ Certifique-se de ter instalados em seu ambiente (Linux/WSL, macOS ou Windows):
 ### 2. Clonar o Repositório
 
 ```bash
-git clone [https://github.com/SEU-USUARIO/poc-speckit-with-claudecode.git](https://github.com/SEU-USUARIO/poc-speckit-with-claudecode.git)
+git clone [https://github.com/SEU-USUARIO/speckit-with-claudecode.git](https://github.com/SEU-USUARIO/poc-speckit-with-claudecode.git)
 cd poc-speckit-with-claudecode
 
 ```
