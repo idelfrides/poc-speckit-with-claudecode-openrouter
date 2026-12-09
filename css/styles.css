@@ -419,18 +419,24 @@ p {
   align-items: center;
   gap: 10px;
   margin-bottom: 1.5rem;
+  flex-wrap: wrap;
 }
 
 .section-title .badge {
-  font-size: 0.75rem;
+  font-size: clamp(0.62rem, 2.2vw, 0.85rem);
+  line-height: 1.2;
   font-weight: 700;
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-badge);
   background: rgba(0, 240, 255, 0.1);
   border: 1px solid var(--accent-primary);
   color: var(--accent-primary);
-  letter-spacing: 1px;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-align: center;
+  min-width: 0;
 }
 
 /* ---------- Cartões ---------- */
@@ -661,9 +667,9 @@ p {
 /* ---------- Toast flutuante de confirmação ---------- */
 #toast-copia {
   position: fixed;
-  bottom: 24px;
+  top: 84px;
   right: 24px;
-  z-index: 9999;
+  z-index: 2100;
   background: var(--bg-surface);
   border: 1px solid var(--accent-secondary);
   color: var(--text-primary);
@@ -678,7 +684,7 @@ p {
   font-family: var(--font-sans);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(20px);
+  transform: translateY(-12px);
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
@@ -686,6 +692,21 @@ p {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
+}
+
+@media (max-width: 767px) {
+  #toast-copia {
+    top: 84px;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -12px);
+    max-width: 92%;
+    width: auto;
+  }
+
+  #toast-copia.show {
+    transform: translate(-50%, 0);
+  }
 }
 
 /* ---------- Responsividade: cópia oculta em smartphones, visível a partir de tablet ---------- */

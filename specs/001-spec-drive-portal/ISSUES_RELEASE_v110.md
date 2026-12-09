@@ -74,6 +74,19 @@ A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
   - Alto contraste mantido em todos os estados de texto sobre fundo escuro;
   - Responsividade mobile-first preservada (360px a 1920px+).
 
+### FEAT-13 — Tipografia fluida e ajuste responsivo das badges de cabeçalho de seção — [CONCLUÍDO na branch `feature/melhorias_v1`]
+
+- **Prioridade:** Baixa
+- **Arquivos Afetados:** `index.html`, `css/styles.css`
+- **Contexto / Problema Observado:** As badges (pílulas) que acompanham os títulos das seções (ex.: `"Fluxo Spec Kit"`, `"Relevância da Combinação"`, `"P2"`, `"P3"`) usavam `font-size` fixo (`0.75rem`), o que provocava quebra excessiva de linhas e distorção visual em telas mobile (ex.: `360px`), além de um erro de grafia ("Relavância da Combinação").
+- **Especificação da Solução:** Aplicar tipografia fluida com `font-size: clamp(0.62rem, 2.2vw, 0.85rem)`, `line-height: 1.2`, `letter-spacing` reduzido e `padding` proporcional nas badges, garantindo `flex-shrink: 0` e `white-space: nowrap` para evitar estouro das bordas arredondadas. Alinhar verticalmente a badge com o título `<h2>` da seção (`align-items: center`) em resoluções de `360px` a `1440px+`. Corrigir a grafia "Relavância da Combinação" para "Relevância da Combinação".
+- **Critérios de Aceitação:**
+  - Texto da badge reduz suavemente conforme a largura da tela sem estourar as bordas arredondadas;
+  - Badge e título `<h2>` alinhados verticalmente (`align-items: center`) em desktop e mobile;
+  - Grafia corrigida para "Relevância da Combinação";
+  - Identidade visual *Cyber Dark Electric Neon* mantida (borda e texto ciano `#00F0FF`);
+  - Nenhuma quebra nas funcionalidades já validadas (FEAT-09 a FEAT-11, BUG-02 e BUG-03).
+
 ---
 
 ## 🐛 Bugs Registrados (v1.1.0)
