@@ -1,4 +1,4 @@
-# Changelog
+# Spec Kit + Claude Code + OpenRouter Guide -  Changelog
 
 Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
@@ -33,4 +33,4 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 - **`BUG-01` (Mitigação Temporária):** Comentados os botões *"Copiar comando"* e *"Copiar configuração"* no `index.html` devido a falha intermitente de cópia em parte dos cards, preservando a integridade visual da interface até a correção definitiva na `v1.1.0`.
 
 [Unreleased]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/releases/tag/v1.0.0
+[1.0.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/1
