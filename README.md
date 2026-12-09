@@ -1,15 +1,30 @@
 
-# 🚀 POC: Spec-Driven Development com GitHub Spec Kit + Claude Code + Open Router AI
+<div align="center">
 
-> Portal web moderno, responsivo (Mobile-First) e interativo desenvolvido como Prova de Conceito (POC) para demonstrar na prática como utilizar o **GitHub Spec Kit** integrado ao **Claude Code CLI** no desenvolvimento de sistemas — rodando **100% gratuitamente no Brasil em 2026** via **OpenRouter**.
+<p align="center">
+    <img src="https://raw.githubusercontent.com/idelfrides/portfolio-assets/main/images/SKCCOPGuide_Logo.png" alt="Spec Kit + Claude Code + OpenRouter Guide Logon" width="200" height="200" title="Spec Kit + Claude Code + OpenRouter Guide" />
+</p>
+
+# Spec Kit Guide — Desenvolvimento Orientado a Especificações com IA
+
+***Guia prático para desenvolvedores e entusiastas criarem software de forma rápida, profissional, eficiente e com o menor custo possível usando Spec Kit, Claude Code e OpenRouter (:free).***
+
+[![release](https://img.shields.io/badge/release-v1.0.0-blue)](https://github.com/idelfrides/speckit-with-claudecode-openrouter/releases/tag/v1.0.0)
+[![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
+[![deploy](https://img.shields.io/badge/deploy-GitHub%20Pages-blue)](https://idelfrides.github.io/speckit-with-claudecode-openrouter/)
+[![stack](https://img.shields.io/badge/stack-HTML5%20%C2%B7%20CSS3%20%C2%B7%20JS%20Vanilla-cyan)](https://github.com/idelfrides/speckit-with-claudecode-openrouter)
+
+[Sobre o Guia](#-sobre-o-guia) · [Arquitetura](#-arquitetura-e-stack) · [Setup Gratuito OpenRouter](#-setup-gratuito-openrouter-brasil-2026) · [Estrutura do Projeto](#-estrutura-do-repositório) · [Licença](#-licença)
+
+</div>
 
 ---
 
-## 📋 Sobre o Projeto
+## 📖 Sobre o Guia
 
-Esta POC valida o fluxo completo de **Spec-Driven Development (SDD)**, onde especificações estruturadas guiam a geração de código por agentes de IA, eliminando alucinações e garantindo aderência estrita a regras de arquitetura e design.
+O **Spec Kit Guide** é um portal interativo em português (`pt-BR`) dedicado ao **Spec-Driven Development (SDD)**, mostrando na prática como estruturar ideias e requisitos em especificações claras, planos técnicos e código auditável utilizando o **GitHub Spec Kit**, o **Claude Code CLI** e modelos gratuitos (`:free`) da **OpenRouter** — democratizando a engenharia de software assistida por IA sem custos de assinatura de API.
 
-Além de aplicar o fluxo na prática, a aplicação resultante é um **guia didático e interativo** que ensina outros desenvolvedores a replicarem esse ambiente com custo zero.
+---
 
 ### Principais Recursos da Aplicação
 - **Diagrama Interativo do Fluxo SDD:** Visualização completa da pipeline de comandos slash (`/speckit-*`).
