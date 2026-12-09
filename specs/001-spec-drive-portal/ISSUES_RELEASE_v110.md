@@ -90,6 +90,12 @@ A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
 - **Contexto:** O card colapsável "Requisitos do Sistema" (seção Guia de Instalação) exibia o texto "Clique para expandir" de forma estática, com tamanho pequeno (`0.7rem`), cor apagada (`--text-muted`) e sem alteração visual ao expandir ou fechar o card, deixando o usuário sem feedback claro do estado atual.
 - **Solução:** Refatorar o indicador em um componente toggle badge (chevron SVG + rótulo lado a lado) com cores distintas por estado: fechado em Ciano Neon (`#00F0FF`, fundo `rgba(0, 240, 255, 0.08)`, borda `rgba(0, 240, 255, 0.35)`) e aberto em Âmbar Neon (`#F59E0B`, fundo `rgba(245, 158, 11, 0.10)`, borda `rgba(245, 158, 11, 0.4)`), texto em `0.95rem` / `font-weight: 600`, rotação suave da seta e elevação/brilho no `:hover`. O texto alterna dinamicamente entre "Clique para expandir" (fechado) e "Clique para encolher" (aberto), sincronizado com o atributo `aria-expanded` via evento `toggle` do `<details>`.
 
+### BUG-03 — Navbar perde fixação no topo em viewports mobile — [CORRIGIDO na branch `feature/melhorias_v1`]
+
+- **Severidade:** Média (UI / Usabilidade)
+- **Contexto:** Em resoluções mobile, a barra de navegação superior (`header`) utilizava `position: sticky`, o que fazia com que ela deixasse de ficar fixa no topo da viewport e acompanhasse a rolagem da página em determinados tamanhos de tela, prejudicando a navegação constante.
+- **Solução:** Alterar o `header` de `position: sticky` para `position: fixed; top: 0; left: 0; right: 0; width: 100%;` com `z-index: 1000` (reaproveitando `var(--z-header)`, 2000), fundo escuro translúcido e `backdrop-filter: blur(16px)` do tema *Cyber Dark Electric Neon*, mantendo a fixação em 100% das resoluções (`360px` a `1440px+`). Adicionar `scroll-margin-top: 88px` às seções-âncora (`section[id]`) para compensar a altura exata da navbar (72px) e evitar que títulos de seção fiquem encobertos atrás da barra fixa ao navegar via links âncora, inclusive em `360px`. Ajustar `padding-top` do `<main>` para manter o conteúdo abaixo da navbar fixa.
+
 ---
 
 ## Bugs & Ajustes Conhecidos

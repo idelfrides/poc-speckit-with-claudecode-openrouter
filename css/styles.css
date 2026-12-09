@@ -159,7 +159,7 @@ a:hover {
 
 /* ---------- Header e Navegação ---------- */
 header {
-  position: sticky;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
@@ -357,6 +357,9 @@ section {
   animation: fade-in-up 0.6s ease both;
   position: relative;
   z-index: 1;
+  /* Compensa a navbar fixa (72px) para que títulos de seção não fiquen encobertos
+     ao navegar via links âncora, em todas as resoluções (360px a 1920px+). */
+  scroll-margin-top: 88px;
 }
 
 @keyframes fade-in-up {
