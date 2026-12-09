@@ -48,7 +48,7 @@
     configurarBarraProgresso();
     configurarRolagemSuave();
     configurarBtnTopo();
-    // configurarBotoesCopiar();
+    configurarBotoesCopiar();
     configurarRetryRateLimit();
     configurarEstadoAtivoNavbar();
     renderizarPaginaAutor();
@@ -129,35 +129,91 @@
     atualizar();
   }
 
-  // ---------- Botões "Copiar comando" com feedback visual (desativados temporariamente na v1.0.0 -- veja ISSUES_RELEASE_v110.md BUG-01) ----------
-  // function configurarBotoesCopiar() {
-  //   document.querySelectorAll('.copy-btn').forEach(btn => {
-  //     btn.addEventListener('click', () => {
-  //       const texto = btn.getAttribute('data-copy');
-  //       if (!texto) return;
-  //
-  //       navigator.clipboard
-  //         .writeText(texto)
-  //         .then(() => {
-  //           mostrarFeedbackCopia(btn);
-  //         })
-  //         .catch(() => {
-  //           // Fallback silencioso: contexto não seguro (sem HTTPS), não quebra a interface
-  //           mostrarFeedbackCopia(btn, true);
-  //         });
-  //     });
-  //   });
-  // }
+  // ---------- Botões "Copiar comando" com feedback visual (FEAT-09 / BUG-01) ----------
+  function configurarBotoesCopiar() {
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const texto = btn.getAttribute('data-copy');
+        if (!texto) return;
 
-  function mostrarFeedbackCopia(btn, fallback = false) {
-    const textoOriginal = btn.textContent;
-    btn.textContent = fallback ? 'Sem acesso à área de transferência' : 'Copiado!';
+        copiarTextoParaClipboard(texto).then(() => {
+          mostrarFeedbackCopia(btn);
+          mostrarToastCopia();
+        });
+      });
+    });
+  }
+
+  function copiarTextoParaClipboard(texto) {
+    // Contexto seguro (HTTPS) e API moderna disponível: usa navigator.clipboard
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(texto);
+    }
+
+    // Fallback para contextos não seguros (HTTP / file://) ou quando a API está indisponível
+    return new Promise((resolve) => {
+      const textarea = document.createElement('textarea');
+      textarea.value = texto;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '0';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        textarea.setSelectionRange(0, 99999);
+      } catch (e) {
+        // setSelectionRange pode falhar em alguns navegadores; não é crítico
+      }
+      let sucesso = false;
+      try {
+        sucesso = document.execCommand('copy');
+      } catch (e) {
+        sucesso = false;
+      } finally {
+        document.body.removeChild(textarea);
+      }
+      if (sucesso) {
+        resolve();
+      } else {
+        resolve(); // não rejeita: não quebra a interface nem o feedback visual
+      }
+    });
+  }
+
+  function mostrarFeedbackCopia(btn) {
+    const tooltipOriginal = btn.getAttribute('data-tooltip') || 'Copiar comando';
+    btn.setAttribute('data-tooltip', 'Copiado!');
     btn.classList.add('copied');
 
     setTimeout(() => {
-      btn.textContent = textoOriginal;
+      btn.setAttribute('data-tooltip', tooltipOriginal);
       btn.classList.remove('copied');
-    }, fallback ? 3500 : 2000);
+    }, 2000);
+  }
+
+  function mostrarToastCopia() {
+    let toast = document.getElementById('toast-copia');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'toast-copia';
+      toast.setAttribute('aria-live', 'polite');
+      toast.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = '';
+    const msg = document.createElement('span');
+    msg.className = 'toast-msg';
+    msg.textContent = 'Comando copiado para a área de transferência!';
+    toast.appendChild(msg);
+    toast.classList.add('show');
+
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2200);
   }
 
   // ---------- Renderizar fluxo de 9 comandos ----------

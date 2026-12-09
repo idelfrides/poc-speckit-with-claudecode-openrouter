@@ -476,6 +476,19 @@ p {
   width: 100%;
 }
 
+.card-header.has-copy-btn {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (max-width: 639px) {
+  .card-header.has-copy-btn {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 @media (min-width: 640px) {
   .card-header {
     flex-direction: row;
@@ -517,32 +530,172 @@ p {
   word-break: break-word;
 }
 
+/* ---------- Botão de cópia (ícone SVG) — Tema Cyber Dark Electric Neon ---------- */
 .copy-btn {
-  background: var(--bg-elevated-dark);
-  /* border: 1px solid rgba(255, 255, 255, 0.05); */
-  border: 2px solid rgba(16, 185, 129, 0.3);
-  color: var(--text-primary);
-  padding: 0.25rem 0.5rem;
-  border-radius: var(--radius-tag);
-  font-size: 0.75rem;
-  font-family: var(--font-sans);
-  cursor: pointer;
-  transition: var(--transition);
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--bg-elevated-dark);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: var(--text-secondary);
+  border-radius: var(--radius-tag);
+  cursor: pointer;
+  transition: var(--transition);
+  padding: 0;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.copy-btn svg.copy-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: var(--transition);
+  pointer-events: none;
+}
+
+.copy-btn svg.copy-icon--check {
+  display: none;
+  stroke: var(--accent-secondary);
+  stroke-width: 2;
+  pointer-events: none;
 }
 
 .copy-btn:hover {
-  background: var(--accent-primary);
-  color: var(--bg-canvas);
-  transform: var(--hover-scale);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: rgba(0, 240, 255, 0.1);
   box-shadow: 0 0 14px var(--shadow-glow);
+  transform: translateY(-2px);
 }
 
+.copy-btn:hover svg.copy-icon {
+  stroke: var(--accent-primary);
+}
+
+/* Estado "copiado" — ícone check verde esmeralda e tooltip "Copiado!" */
 .copy-btn.copied {
-  background: var(--accent-alert);
+  border-color: var(--accent-secondary);
+  background: var(--accent-secondary);
   color: var(--bg-canvas);
+  box-shadow: 0 0 18px var(--shadow-glow-accent);
+}
+
+.copy-btn.copied svg.copy-icon {
+  display: none;
+}
+
+.copy-btn.copied svg.copy-icon--check {
+  display: block;
+  stroke: var(--bg-canvas);
+}
+
+/* Tooltip animado via pseudo-elemento ::after (attr data-tooltip) */
+.copy-btn[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-primary);
+  border-radius: var(--radius-tag);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: var(--z-modal);
+}
+
+.copy-btn[data-tooltip]:hover::after,
+.copy-btn[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.copy-btn.copied[data-tooltip]::after {
+  content: "Copiado!";
+  color: var(--accent-secondary);
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 12px var(--shadow-glow-accent);
+}
+
+/* ---------- Posicionamento dos botões de cópia ---------- */
+
+/* Card com 1 bloco: botão no cabeçalho do card (canto superior direito) */
+.card-header.has-copy-btn {
+  gap: 0;
+}
+
+/* Card com múltiplos blocos: cada caixa de comando tem seu botão à direita interna */
+.code-block {
+  position: relative;
+}
+
+.code-block.has-copy-btn {
+  padding-right: 46px;
+}
+
+.copy-btn--block {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+}
+
+/* ---------- Toast flutuante de confirmação ---------- */
+#toast-copia {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  background: var(--bg-surface);
+  border: 1px solid var(--accent-secondary);
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-card);
+  box-shadow: 0 0 20px var(--shadow-glow-accent);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#toast-copia.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ---------- Responsividade: cópia oculta em smartphones, visível a partir de tablet ---------- */
+@media (max-width: 767px) {
+  .copy-btn {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .copy-btn {
+    display: inline-flex !important;
+  }
 }
 
 .env-var {

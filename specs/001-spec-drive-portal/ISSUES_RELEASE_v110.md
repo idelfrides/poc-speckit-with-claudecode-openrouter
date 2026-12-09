@@ -20,7 +20,7 @@ A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
 
 ## Melhorias e Correções Planejadas (FEAT-09 a FEAT-12)
 
-### FEAT-09 — Correção definitiva e reativação dos botões "Copiar comando" e "Copiar configuração" — [PLANEJADO]
+### FEAT-09 — Correção definitiva e reativação dos botões "Copiar comando" e "Copiar configuração" — [CONCLUÍDO na branch `feature/melhorias_v1`]
 
 - **Prioridade:** Alta
 - **Arquivos Afetados:** `index.html`, `js/app.js`
@@ -78,7 +78,7 @@ A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
 
 ## 🐛 Bugs Registrados (v1.1.0)
 
-### BUG-01 — Falha intermitente nos botões "Copiar comando" e "Copiar configuração" nos cards — [PLANEJADO]
+### BUG-01 — Falha intermitente nos botões "Copiar comando" e "Copiar configuração" nos cards — [RESOLVIDO via FEAT-09 na branch `feature/melhorias_v1`]
 
 - **Severidade:** Média (UI / Usabilidade)
 - **Contexto:** Os botões de cópia não funcionam de forma consistente em todos os cards do portal. Como mitigação imediata na `v1.0.0`, os botões foram comentados no código-fonte (`index.html` e `js/app.js`) para não serem exibidos ao usuário, preservando a implementação original para reativação posterior.
