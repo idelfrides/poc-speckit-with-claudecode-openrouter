@@ -903,28 +903,49 @@ function renderizarPaginaAutor() {
     const tecnologias = SPECKIT_DATA.TECNOLOGIAS;
     const categorias = [...new Set(tecnologias.map(t => t.categoria))];
 
-    // Filtros de categoria
-    els.techFilters.innerHTML = `
-      <button class="tech-filter active" data-categoria="todos">Todos</button>
-      ${categorias
-        .map(
-          cat =>
-            `<button class="tech-filter" data-categoria="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
-        )
-        .join('')
-      }
-    `;
+    // Renderiza os botões de filtro apenas uma vez (no primeiro carregamento).
+    // Isso evita recriar o innerHTML a cada clique — que era a causa do bug:
+    // o botão "Todos" voltava a ficar marcado porque o HTML era regenerado
+    // com a classe `active` sempre nele.
+    if (els.techFilters.querySelectorAll('.tech-filter').length === 0) {
+      els.techFilters.innerHTML = `
+        <button class="tech-filter active" data-categoria="todos" aria-pressed="true">Todos</button>
+        ${categorias
+          .map(
+            cat =>
+              `<button class="tech-filter" data-categoria="${escapeHtml(cat)}" aria-pressed="false">${escapeHtml(cat)}</button>`
+          )
+          .join('')
+        }
+      `;
+    }
 
+    // Vincula o listener de clique a cada botão de filtro (feito uma única vez).
     els.techFilters.querySelectorAll('.tech-filter').forEach(btn => {
       btn.addEventListener('click', () => {
-        els.techFilters.querySelectorAll('.tech-filter').forEach(b => b.classList.remove('active'));
+        // Remove o destaque ativo de TODOS os botões (incluindo "Todos")
+        els.techFilters.querySelectorAll('.tech-filter').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        // Aplica o destaque exclusivamente ao botão selecionado
         btn.classList.add('active');
-        renderizarTecnologias(btn.getAttribute('data-categoria'));
+        btn.setAttribute('aria-pressed', 'true');
+        // Renderiza apenas os cards da categoria selecionada
+        renderizarCardsTecnologias(btn.getAttribute('data-categoria'));
       });
     });
 
-    // Renderiza cards
-    const filtradas = filtro === 'todos' ? tecnologias : tecnologias.filter(t => t.categoria === filtro);
+    // Renderiza os cards conforme o filtro inicial/requestado
+    renderizarCardsTecnologias(filtro);
+  }
+
+  function renderizarCardsTecnologias(filtro) {
+    const tecnologias = SPECKIT_DATA.TECNOLOGIAS;
+    const filtradas =
+      filtro === 'todos' || !filtro
+        ? tecnologias
+        : tecnologias.filter(t => t.categoria === filtro);
     els.techGrid.innerHTML = filtradas
       .map(
         t => `

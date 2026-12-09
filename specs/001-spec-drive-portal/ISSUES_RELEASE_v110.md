@@ -49,7 +49,7 @@ A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
   - Contador/percentual e `localStorage` são atualizados ao usar o botão e ao marcar/desmarcar itens individualmente;
   - Layout mantém-se responsivo em mobile (360px), sem estouro horizontal.
 
-### FEAT-11 — Correção do estado ativo nos filtros da Matriz de Tecnologias — [PLANEJADO]
+### FEAT-11 — Correção do estado ativo nos filtros da Matriz de Tecnologias — [CONCLUÍDO na branch `feature/melhorias_v1`]
 
 - **Prioridade:** Média
 - **Arquivos Afetados:** `js/app.js`, `css/styles.css`
