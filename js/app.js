@@ -51,6 +51,7 @@
     configurarBtnTopo();
     configurarBotoesCopiar();
     configurarBotaoChecklistToggle();
+    configurarAccordionRequisitos();
     configurarRetryRateLimit();
     configurarEstadoAtivoNavbar();
     renderizarPaginaAutor();
@@ -490,6 +491,26 @@
     toast._timer = setTimeout(() => {
       toast.classList.remove('show');
     }, 2200);
+  }
+
+  // ---------- Card colapsável "Requisitos do Sistema" — indicador de expansão (BUG-02) ----------
+  function configurarAccordionRequisitos() {
+    const details = document.querySelector('.sys-req-accordion');
+    const hint = document.getElementById('sys-req-hint');
+    const summary = details ? details.querySelector('.sys-req-summary') : null;
+    if (!details || !hint || !summary) return;
+
+    function atualizarEstado() {
+      const aberto = details.open;
+      hint.textContent = aberto ? 'Clique para encolher' : 'Clique para expandir';
+      const toggle = details.querySelector('.sys-req-toggle');
+      if (toggle) toggle.setAttribute('data-estado', aberto ? 'aberto' : 'fechado');
+      summary.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    }
+
+    details.addEventListener('toggle', atualizarEstado);
+    // Define o estado inicial no carregamento da página
+    atualizarEstado();
   }
 
   // ---------- Fallback: limpeza de localStorage ----------

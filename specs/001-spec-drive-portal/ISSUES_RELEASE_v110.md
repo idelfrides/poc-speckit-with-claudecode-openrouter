@@ -84,6 +84,12 @@ A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
 - **Contexto:** Os botões de cópia não funcionam de forma consistente em todos os cards do portal. Como mitigação imediata na `v1.0.0`, os botões foram comentados no código-fonte (`index.html` e `js/app.js`) para não serem exibidos ao usuário, preservando a implementação original para reativação posterior.
 - **Vínculo de Resolução:** Será corrigido definitivamente na entrega da **`FEAT-09`** (restauração dos botões comentados e correção do binding de eventos com `navigator.clipboard.writeText(...)`).
 
+### BUG-02 — Indicador de expansão estático e sem contraste no card "Requisitos do Sistema" — [CORRIGIDO na branch `feature/melhorias_v1`]
+
+- **Severidade:** Baixa (UI / Usabilidade)
+- **Contexto:** O card colapsável "Requisitos do Sistema" (seção Guia de Instalação) exibia o texto "Clique para expandir" de forma estática, com tamanho pequeno (`0.7rem`), cor apagada (`--text-muted`) e sem alteração visual ao expandir ou fechar o card, deixando o usuário sem feedback claro do estado atual.
+- **Solução:** Refatorar o indicador em um componente toggle badge (chevron SVG + rótulo lado a lado) com cores distintas por estado: fechado em Ciano Neon (`#00F0FF`, fundo `rgba(0, 240, 255, 0.08)`, borda `rgba(0, 240, 255, 0.35)`) e aberto em Âmbar Neon (`#F59E0B`, fundo `rgba(245, 158, 11, 0.10)`, borda `rgba(245, 158, 11, 0.4)`), texto em `0.95rem` / `font-weight: 600`, rotação suave da seta e elevação/brilho no `:hover`. O texto alterna dinamicamente entre "Clique para expandir" (fechado) e "Clique para encolher" (aberto), sincronizado com o atributo `aria-expanded` via evento `toggle` do `<details>`.
+
 ---
 
 ## Bugs & Ajustes Conhecidos

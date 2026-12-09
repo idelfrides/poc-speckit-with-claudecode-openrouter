@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=39">
+  <link rel="stylesheet" href="css/styles.css?v=40">
 </head>
 <body>
 
@@ -146,10 +146,12 @@
       </div>
 
       <details class="card sys-req-accordion">
-        <summary class="sys-req-summary">
+        <summary class="sys-req-summary" aria-expanded="false">
           <h3>Requisitos do Sistema</h3>
-          <span class="sys-req-chevron" aria-hidden="true">▾</span>
-          <span class="sys-req-hint">Clique para expandir</span>
+          <div class="sys-req-toggle" data-estado="fechado">
+            <span class="sys-req-hint" id="sys-req-hint">Clique para expandir</span>
+            <svg class="sys-req-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
         </summary>
         <div class="sys-req-body">
           <div class="sys-req-col">
@@ -278,9 +280,9 @@
         </div>
         <p class="text-muted">Versão de referência: Claude Code CLI 1.x — <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">link oficial</a></p>
         <br>
-        <p>Usar Claude Code com OpenRouter (documentação oficial) >>> 
+        <p>Usar Claude Code com OpenRouter (documentação oficial) — 
           <a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration" target="_blank" rel="noopener noreferrer">
-            link codumentação openrouter
+            link documentação openrouter
           </a>
         </p>
       </div>
@@ -318,7 +320,7 @@
         </div>
         <p class="text-muted">Versão de referência: Spec Kit 1.4.7 — <a href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">link oficial de github</a></p>
         <br>
-        <p class="text-muted">Visite o Site Oficial (Spec Kit Org) >>> <a href="https://speckit.org/"
+        <p class="text-muted">Visite o Site Oficial (Spec Kit Org) — <a href="https://speckit.org/"
             target="_blank" rel="noopener noreferrer">Spec Kit Org</a></p>
       </div>
     </section>
@@ -479,6 +481,6 @@ export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1" data-tooltip="Copiar config
   </button>
 
   <script src="js/data.js?v=1"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/app.js?v=8"></script>
 </body>
 </html>
