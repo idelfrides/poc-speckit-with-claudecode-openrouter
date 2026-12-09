@@ -33,6 +33,7 @@
 - ⚙️ [Como Configurar e Executar Localmente](#️-como-configurar-e-executar-localmente)
 - 🔄 [Fluxo de Trabalho com Spec Kit](#-fluxo-de-trabalho-com-spec-kit-executado-nesta-release-v100)
 - 🚀 [Deploy no GitHub Pages](#-deploy-no-github-pages)
+- 🗺️ [Melhorias Futuras (Roadmap v1.1.0)](#️-melhorias-futuras-roadmap-v110)
 - 🔗 [Referências Oficiais](#-referências-oficiais)
 - 📄 [Licença](#-licença)
 
@@ -189,15 +190,30 @@ A construção do código segue rigorosamente a sequência de comandos slash do 
 
 ---
 
+## 🗺️ Melhorias Futuras (Roadmap v1.1.0)
+
+O **Spec Kit Guide** segue em evolução contínua para oferecer uma experiência cada vez mais completa e fluida. As correções e evoluções planejadas para a próxima release (**v1.1.0**) já estão documentadas no backlog técnico do projeto:
+
+| ID | Tipo | Entrega Planejada |
+| :--- | :--- | :--- |
+| **`BUG-01` / `FEAT-09`** | Correção | Reativação e correção definitiva dos botões **"Copiar comando"** e **"Copiar configuração"** em 100% dos cards |
+| **`FEAT-10`** | Melhoria | Botão dinâmico **"Marcar Tudo / Desmarcar Tudo"** no cabeçalho da **Checklist de Progresso** |
+| **`FIX-01`** | Correção | Atualização do destaque visual ativo nos filtros da **Matriz de Tecnologias** ao alternar categorias |
+| **`FEAT-12`** | UI / Design | Nova combinação tipográfica via Google Fonts para maior contraste e legibilidade técnica |
+
+> 📋 **Acompanhe o detalhamento completo, critérios de aceite e status de cada item em [`specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md`](./specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md).**
+
+
 ## 🔗 Referências Oficiais
+
 
 * [GitHub Spec Kit](https://github.com/github/spec-kit)
 * [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code)
 * [OpenRouter Models & API](https://openrouter.ai/models)
 * [uv — Python Package & Project Manager](https://docs.astral.sh/uv/)
 
----
 
 ## 📄 Licença
+
 
 Este projeto está licenciado sob a **Licença MIT**. Veja o arquivo [LICENSE](./LICENSE) para os termos completos.
