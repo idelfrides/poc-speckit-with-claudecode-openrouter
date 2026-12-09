@@ -1,7 +1,7 @@
 <div align="center">
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/idelfrides/portfolio-assets/main/images/SKCCOPGuide_Logo.png" alt="Spec Kit + Claude Code + OpenRouter Guide Logon" width="200" height="200" title="Spec Kit + Claude Code + OpenRouter Guide" />
+    <img src="https://raw.githubusercontent.com/idelfrides/portfolio-assets/main/spec3kit_assets/S3K_CC_OP_Guide_Logo.png" alt="Spec Kit + Claude Code + OpenRouter Guide Logon" width="200" height="200" title="Spec Kit + Claude Code + OpenRouter Guide" />
 </p>
 
 # Spec Kit + Claude Code + OpenRouter Guide 
