@@ -14,7 +14,8 @@
 
   // ---------- Estado ----------
   let estado = {
-    comandosConcluidos: new Set() // IDs de comandos marcados no checklist
+    comandosConcluidos: new Set(), // IDs de comandos marcados no checklist
+    comandoAtivoId: null           // ID do comando aberto no card de detalhes do laboratório
   };
 
   // ---------- Referências DOM ----------
@@ -49,6 +50,7 @@
     configurarRolagemSuave();
     configurarBtnTopo();
     configurarBotoesCopiar();
+    configurarBotaoChecklistToggle();
     configurarRetryRateLimit();
     configurarEstadoAtivoNavbar();
     renderizarPaginaAutor();
@@ -291,6 +293,9 @@
     const comando = SPECKIT_DATA.COMANDOS_SPECKIT.find(c => c.id === cmdId);
     if (!comando) return;
 
+    // Rastreia o comando ativo no card de detalhes (para sincronização bidirecional)
+    estado.comandoAtivoId = cmdId;
+
     // Renderiza detalhes
     const concluido = estado.comandosConcluidos.has(cmdId);
     const checkboxChecked = concluido ? 'checked' : '';
@@ -363,12 +368,26 @@
     }
     salvarProgresso();
     renderizarChecklist();
-    // Re-renderiza detalhe se estiver visível
-    const chk = document.querySelector(`#chk-${cmdId}`);
-    if (chk) {
-      const label = chk.nextElementSibling;
+    // Sincroniza o checkbox do card de detalhes do comando ativo e o diagrama do fluxo
+    sincronizarCardAtivo(cmdId);
+  }
+
+  function sincronizarCardAtivo(cmdId) {
+    const alvo = cmdId || estado.comandoAtivoId;
+    if (!alvo) return;
+
+    const concluido = estado.comandosConcluidos.has(alvo);
+
+    // Atualiza o checkbox "Marcar como explorado" do card de detalhes, se estiver visível
+    const chkCard = document.querySelector(`#chk-${alvo}`);
+    if (chkCard) {
+      chkCard.checked = concluido;
+      const label = chkCard.nextElementSibling;
       if (label) label.classList.toggle('checked', concluido);
     }
+
+    // Re-destaca o passo correspondente no diagrama do pipeline SDD
+    destacarPassoFluxo(alvo);
   }
 
   function renderizarChecklist() {
@@ -407,6 +426,70 @@
         alternarChecklist(cmdId, chk.checked);
       });
     });
+
+    // Sincroniza o botão Marcar Tudo / Desmarcar Tudo com o estado atual
+    const btnToggle = document.getElementById('btn-checklist-toggle');
+    if (btnToggle) {
+      const todosMarcados = total > 0 && estado.comandosConcluidos.size === total;
+      const spanTexto = btnToggle.querySelector('.toggle-texto');
+      if (spanTexto) {
+        spanTexto.textContent = todosMarcados ? 'Desmarcar Tudo' : 'Marcar Tudo';
+      }
+      btnToggle.setAttribute('data-estado', todosMarcados ? 'desmarcar' : 'marcar');
+      btnToggle.setAttribute(
+        'aria-label',
+        todosMarcados ? 'Desmarcar todos os itens da checklist' : 'Marcar todos os itens da checklist'
+      );
+    }
+  }
+
+  // ---------- Botão Marcar Tudo / Desmarcar Tudo da Checklist (FEAT-10) ----------
+  function configurarBotaoChecklistToggle() {
+    const btn = document.getElementById('btn-checklist-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', alternarTudoChecklist);
+  }
+
+  function alternarTudoChecklist() {
+    const comandos = SPECKIT_DATA.COMANDOS_SPECKIT;
+    const total = comandos.length;
+    const todosMarcados = total > 0 && estado.comandosConcluidos.size === total;
+
+    if (todosMarcados) {
+      estado.comandosConcluidos = new Set();
+    } else {
+      comandos.forEach(cmd => estado.comandosConcluidos.add(cmd.id));
+    }
+
+    salvarProgresso();
+    renderizarChecklist();
+    // Sincroniza o card de detalhes do comando ativo e o diagrama do fluxo
+    sincronizarCardAtivo();
+    mostrarToastChecklist(!todosMarcados);
+  }
+
+  function mostrarToastChecklist(marcados) {
+    let toast = document.getElementById('toast-copia');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'toast-copia';
+      toast.setAttribute('aria-live', 'polite');
+      toast.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = '';
+    const msg = document.createElement('span');
+    msg.className = 'toast-msg';
+    msg.textContent = marcados
+      ? 'Todos os itens da checklist foram marcados!'
+      : 'Checklist reiniciada!';
+    toast.appendChild(msg);
+    toast.classList.add('show');
+
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2200);
   }
 
   // ---------- Fallback: limpeza de localStorage ----------

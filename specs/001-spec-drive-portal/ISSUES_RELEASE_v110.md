@@ -33,7 +33,7 @@ A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
   - Nenhum erro de JavaScript no console ao carregar `index.html`;
   - Interface responsiva mantida (360px a 1920px+).
 
-### FEAT-10 — Botão "Marcar Tudo / Desmarcar Tudo" na Checklist de Progresso — [PLANEJADO]
+### FEAT-10 — Botão "Marcar Tudo / Desmarcar Tudo" na Checklist de Progresso — [CONCLUÍDO na branch `feature/melhorias_v1`]
 
 - **Prioridade:** Média
 - **Arquivos Afetados:** `index.html`, `css/styles.css`, `js/app.js`
