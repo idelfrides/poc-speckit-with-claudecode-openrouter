@@ -1,0 +1,103 @@
+# Backlog & Melhorias — Release v1.1.0
+
+**Branch**: `feature/single-theme-release`
+**Data**: 2026-12-09
+**Status**: Planejado — backlog de melhorias e correções para a Release v1.1.0, após a conclusão da v1.0.0.
+**Contexto**: Este documento registra as 4 melhorias e correções levantadas durante a validação final da Release v1.0.0 do portal Spec Kit + Claude Code + OpenRouter Guide. Nenhum arquivo de código é alterado por este documento; ele serve apenas como registro de backlog para implementação posterior.
+
+---
+
+## Resumo de Fechamento — Release v1.0.0 (Entregue)
+
+A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
+
+- **8 features entregues** (FEAT-01 a FEAT-08): todas **[RESOLVIDAS]**, incluindo accordion de Requisitos do Sistema, estado ativo persistente na navbar, bordas luminosas no header/footer, configuração OpenRouter com 8 variáveis `:free` e componentes isolados da página do autor.
+- **Documentação finalizada**: `README.md`, `CLAUDE.md` e `LICENSE` (MIT) revisados e concluídos para a Release v1.0.0.
+- **Conformidade com `constitution.md`**: tema único `cyber-dark-electric-neon`, alto contraste obrigatório em botões `:hover` e itens `.active`, `<header>` com `z-index: 2000` acima de todo o conteúdo, página `autor.html` em coluna única centralizada e responsividade mobile-first (360px a 1920px+).
+- **Deploy preparado**: portal 100% estático (HTML5 semântico, CSS3 modular, JavaScript Vanilla), sem backend, sem banco de dados e sem bundlers, pronto para GitHub Pages em `https://idelfrides.github.io/speckit-with-claudecode-openrouter/`.
+
+---
+
+## Melhorias e Correções Planejadas (FEAT-09 a FEAT-12)
+
+### FEAT-09 — Correção definitiva e reativação dos botões "Copiar comando" e "Copiar configuração" — [PLANEJADO]
+
+- **Prioridade:** Alta
+- **Arquivos Afetados:** `index.html`, `js/app.js`
+- **Contexto / Problema Observado:** Os botões **"Copiar comando"** e **"Copiar configuração"** foram comentados no código-fonte na Release v1.0.0 por apresentarem falhas de funcionamento em parte dos cards (registrado como `BUG-01`). Eles precisam ser restaurados e corrigidos definitivamente.
+- **Especificação da Solução:** Restaurar os botões comentados em `index.html` e `js/app.js`, corrigir o binding de eventos e a leitura do conteúdo alvo para `navigator.clipboard.writeText(...)` em 100% dos cards (instalação, comandos `/speckit-*` e variáveis OpenRouter), com feedback visual de confirmação.
+- **Critérios de Aceitação:**
+  - Todos os botões "Copiar comando" e "Copiar configuração" reativados e visíveis na interface;
+  - Cópia funcional via `navigator.clipboard.writeText(...)` em todos os cards (instalação, comandos `/speckit-*` e variáveis OpenRouter);
+  - Feedback visual de confirmação exibido após cada cópia bem-sucedida;
+  - Nenhum erro de JavaScript no console ao carregar `index.html`;
+  - Interface responsiva mantida (360px a 1920px+).
+
+### FEAT-10 — Botão "Marcar Tudo / Desmarcar Tudo" na Checklist de Progresso — [PLANEJADO]
+
+- **Prioridade:** Média
+- **Arquivos Afetados:** `index.html`, `css/styles.css`, `js/app.js`
+- **Contexto / Problema Observado:** Na seção **Checklist de Progresso** (`Progresso: X/9 comandos explorados`), o usuário precisa marcar ou desmarcar os 9 itens um a um, sem opção de alternar todos de uma vez.
+- **Especificação da Solução:** Adicionar um botão no **canto superior direito** do cabeçalho da Checklist de Progresso, alternando dinamicamente o rótulo e o estado:
+  - Quando nenhum ou apenas alguns itens estiverem marcados -> exibir **"Marcar Tudo"** e marcar todos os 9 checkboxes ao clicar;
+  - Quando todos os 9 itens estiverem marcados -> exibir **"Desmarcar Tudo"** e desmarcar todos os checkboxes ao clicar;
+  - Sincronizar o texto do botão, o contador/percentual e o `localStorage` (chave `speckit_checklist_progress`) também quando o usuário marcar ou desmarcar itens individualmente.
+- **Critérios de Aceitação:**
+  - Botão visível no canto superior direito do cabeçalho da Checklist de Progresso;
+  - Rótulo alterna entre "Marcar Tudo" e "Desmarcar Tudo" conforme o estado dos 9 itens;
+  - Clicar no botão marca ou desmarca todos os 9 checkboxes de uma vez;
+  - Contador/percentual e `localStorage` são atualizados ao usar o botão e ao marcar/desmarcar itens individualmente;
+  - Layout mantém-se responsivo em mobile (360px), sem estouro horizontal.
+
+### FEAT-11 — Correção do estado ativo nos filtros da Matriz de Tecnologias — [PLANEJADO]
+
+- **Prioridade:** Média
+- **Arquivos Afetados:** `js/app.js`, `css/styles.css`
+- **Contexto / Problema Observado:** Na seção **Matriz de Tecnologias, Versões e Links Oficiais**, ao clicar em uma categoria (ex.: *"Spec-Driven Development"*), os cards são filtrados corretamente, mas o destaque visual ativo (pílula ciano `#00F0FF`) permanece preso no botão **"Todos"**.
+- **Especificação da Solução:** Corrigir a lógica de seleção para remover a classe ativa do botão anterior (incluindo *"Todos"*) e aplicá-la exclusivamente ao filtro selecionado, mantendo o mesmo estilo visual ativo (pílula ciano com texto em alto contraste).
+- **Critérios de Aceitação:**
+  - Ao clicar em qualquer categoria, o destaque ativo (pílula ciano `#00F0FF`) move-se para o botão selecionado;
+  - O botão *"Todos"* perde o destaque ativo quando outra categoria é selecionada;
+  - O filtro aplicado corresponde à categoria selecionada (cards filtrados corretamente);
+  - Estilo visual ativo mantido consistente com o design system (alto contraste, texto `#0B0E14` sobre fundo ciano).
+
+### FEAT-12 — Atualização da Família de Fontes / Tipografia — [PLANEJADO]
+
+- **Prioridade:** Baixa
+- **Arquivos Afetados:** `index.html`, `autor.html`, `css/styles.css`, `css/autor_style.css`
+- **Contexto / Problema Observado:** A combinação atual (`'Inter'` em `--font-display` e `--font-sans`) precisa ser substituída por uma tipografia mais alinhada à identidade técnica do portal.
+- **Especificação da Solução:** Avaliar e aplicar uma combinação moderna do Google Fonts (ex.: `Space Grotesk` + `Plus Jakarta Sans` + `JetBrains Mono`, ou `IBM Plex Sans` + `IBM Plex Mono`, ou `Outfit` + `DM Sans` + `Fira Code`), atualizando as variáveis `:root` (`--font-display`, `--font-sans`, `--font-mono`) em `css/styles.css` e importando as fontes via `<link>` no `<head>` de `index.html` e `autor.html`, incrementando as query strings de cache-busting (`?v=`) em HTML/CSS.
+- **Critérios de Aceitação:**
+  - Novas fontes importadas exclusivamente via Google Fonts nos dois HTMLs;
+  - Variáveis `:root` atualizadas em `css/styles.css` (consumidas por `css/autor_style.css`);
+  - Query strings de cache-busting incrementadas (`?v=`) em `index.html` e `autor.html` para CSS alterados;
+  - Alto contraste mantido em todos os estados de texto sobre fundo escuro;
+  - Responsividade mobile-first preservada (360px a 1920px+).
+
+---
+
+## 🐛 Bugs Registrados (v1.1.0)
+
+### BUG-01 — Falha intermitente nos botões "Copiar comando" e "Copiar configuração" nos cards — [PLANEJADO]
+
+- **Severidade:** Média (UI / Usabilidade)
+- **Contexto:** Os botões de cópia não funcionam de forma consistente em todos os cards do portal. Como mitigação imediata na `v1.0.0`, os botões foram comentados no código-fonte (`index.html` e `js/app.js`) para não serem exibidos ao usuário, preservando a implementação original para reativação posterior.
+- **Vínculo de Resolução:** Será corrigido definitivamente na entrega da **`FEAT-09`** (restauração dos botões comentados e correção do binding de eventos com `navigator.clipboard.writeText(...)`).
+
+---
+
+## Bugs & Ajustes Conhecidos
+
+**Nenhum bug crítico pendente na entrega da v1.0.0.**
+
+Todos os bugs críticos (BUG-01 a BUG-07) registrados em `ISSUES-RELEASE_V100.md` estão **[RESOLVIDOS]** na branch `feature/single-theme-release`. A Release v1.0.0 entra para a v1.1.0 sem bugs críticos abertos.
+
+---
+
+## Observações
+
+- Este documento é um **backlog formal** para a Release v1.1.0. As features FEAT-09 a FEAT-12 estão com status **[PLANEJADO]** e aguardam definição de cronograma pelo autor.
+- Os botões "Copiar comando" e "Copiar configuração" foram comentados temporariamente em `index.html` e `js/app.js` na Release v1.0.0 (mitigação do `BUG-01`); a correção definitiva está registrada como `FEAT-09`.
+- Nenhum arquivo da Release v1.0.0 foi **apagado** — todo o código dos botões foi preservado dentro de comentários HTML/JS.
+- `specs/001-spec-drive-portal/ISSUES-RELEASE_V100.md` foi mantido 100% intacto.
+- Após revisão deste backlog, as melhorias e correções planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.

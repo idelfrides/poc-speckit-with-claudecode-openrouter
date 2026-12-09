@@ -48,7 +48,7 @@
     configurarBarraProgresso();
     configurarRolagemSuave();
     configurarBtnTopo();
-    configurarBotoesCopiar();
+    // configurarBotoesCopiar();
     configurarRetryRateLimit();
     configurarEstadoAtivoNavbar();
     renderizarPaginaAutor();
@@ -129,25 +129,25 @@
     atualizar();
   }
 
-  // ---------- Botões "Copiar comando" com feedback visual ----------
-  function configurarBotoesCopiar() {
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const texto = btn.getAttribute('data-copy');
-        if (!texto) return;
-
-        navigator.clipboard
-          .writeText(texto)
-          .then(() => {
-            mostrarFeedbackCopia(btn);
-          })
-          .catch(() => {
-            // Fallback silencioso: contexto não seguro (sem HTTPS), não quebra a interface
-            mostrarFeedbackCopia(btn, true);
-          });
-      });
-    });
-  }
+  // ---------- Botões "Copiar comando" com feedback visual (desativados temporariamente na v1.0.0 -- veja ISSUES_RELEASE_v110.md BUG-01) ----------
+  // function configurarBotoesCopiar() {
+  //   document.querySelectorAll('.copy-btn').forEach(btn => {
+  //     btn.addEventListener('click', () => {
+  //       const texto = btn.getAttribute('data-copy');
+  //       if (!texto) return;
+  //
+  //       navigator.clipboard
+  //         .writeText(texto)
+  //         .then(() => {
+  //           mostrarFeedbackCopia(btn);
+  //         })
+  //         .catch(() => {
+  //           // Fallback silencioso: contexto não seguro (sem HTTPS), não quebra a interface
+  //           mostrarFeedbackCopia(btn, true);
+  //         });
+  //     });
+  //   });
+  // }
 
   function mostrarFeedbackCopia(btn, fallback = false) {
     const textoOriginal = btn.textContent;
