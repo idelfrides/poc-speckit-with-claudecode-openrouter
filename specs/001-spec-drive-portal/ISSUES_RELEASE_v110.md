@@ -38,9 +38,9 @@ A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
 - **Prioridade:** Média
 - **Arquivos Afetados:** `index.html`, `css/styles.css`, `js/app.js`
 - **Contexto / Problema Observado:** Na seção **Checklist de Progresso** (`Progresso: X/9 comandos explorados`), o usuário precisa marcar ou desmarcar os 9 itens um a um, sem opção de alternar todos de uma vez.
-- **Especificação da Solução:** Adicionar um botão no **canto superior direito** do cabeçalho da Checklist de Progresso, alternando dinamicamente o rótulo e o estado:
-  - Quando nenhum ou apenas alguns itens estiverem marcados -> exibir **"Marcar Tudo"** e marcar todos os 9 checkboxes ao clicar;
-  - Quando todos os 9 itens estiverem marcados -> exibir **"Desmarcar Tudo"** e desmarcar todos os checkboxes ao clicar;
+- **Especificação da Solução:** Adicionar um botão no **canto superior direito** do cabeçalho da Checklist de Progresso, alternando dinamicamente o rótulo e o estado com paletas distintas do tema *Cyber Dark Electric Neon*:
+  - Quando nenhum ou apenas alguns itens estiverem marcados -> exibir **"Marcar Tudo"** (ciano neon `#00F0FF`, fundo `rgba(0, 240, 255, 0.08)`, borda `rgba(0, 240, 255, 0.35)`) e marcar todos os 9 checkboxes ao clicar;
+  - Quando todos os 9 itens estiverem marcados -> exibir **"Desmarcar Tudo"** (âmbar neon `#F59E0B` / `#FBBF24`, fundo `rgba(245, 158, 11, 0.10)`, borda `rgba(245, 158, 11, 0.4)`) e desmarcar todos os checkboxes ao clicar;
   - Sincronizar o texto do botão, o contador/percentual e o `localStorage` (chave `speckit_checklist_progress`) também quando o usuário marcar ou desmarcar itens individualmente.
 - **Critérios de Aceitação:**
   - Botão visível no canto superior direito do cabeçalho da Checklist de Progresso;

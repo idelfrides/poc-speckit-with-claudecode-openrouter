@@ -28,6 +28,7 @@
 - 📁 [Estrutura do Repositório](#-estrutura-do-repositório)
 - ⚙️ [Como Configurar e Executar Localmente](#️-como-configurar-e-executar-localmente)
 - 🔄 [Fluxo de Trabalho com Spec Kit](#-fluxo-de-trabalho-com-spec-kit-executado-nesta-release-v100)
+- 🔄 [Convenção de Branches e Pull Requests](#-convenção-de-branches-e-pull-requests)
 - 🚀 [Deploy no GitHub Pages](#-deploy-no-github-pages)
 - 🗺️ [Melhorias Futuras (Roadmap v1.1.0)](#️-melhorias-futuras-roadmap-v110)
 - 🔗 [Referências Oficiais](#-referências-oficiais)
@@ -96,7 +97,8 @@ speckit-with-claudecode-openrouter/
 ├── favicon.ico                 # Ícone do site
 ├── index.html                  # Página principal (Hero, Instalação, OpenRouter, Laboratório, Matriz)
 ├── LICENSE                     # Licença MIT
-└── README.md                   # Este arquivo (documentação principal)
+├── README.md                   # Este arquivo (documentação principal)
+└── WORKFLOW.md                 # Fluxo de branches, Pull Requests e releases
 ```
 
 *(Nota: `.claude/settings.local.json`, a pasta `EXPERIMENTS/` e outros arquivos locais com dados sensíveis estão protegidos pelo `.gitignore` e nunca são versionados.)*
@@ -186,16 +188,30 @@ A construção do código segue rigorosamente a sequência de comandos slash do 
 
 ---
 
-## 🗺️ Melhorias Futuras (Roadmap v1.1.0)
+## 🔄 Convenção de Branches e Pull Requests
 
-O **Spec Kit Guide** segue em evolução contínua para oferecer uma experiência cada vez mais completa e fluida. As correções e evoluções planejadas para a próxima release (**v1.1.0**) já estão documentadas no backlog técnico do projeto:
+O projeto adota o fluxo de branches documentado em [`WORKFLOW.md`](./WORKFLOW.md):
 
-| ID | Tipo | Entrega Planejada |
-| :--- | :--- | :--- |
-| **`BUG-01` / `FEAT-09`** | Correção | Reativação e correção definitiva dos botões **"Copiar comando"** e **"Copiar configuração"** em 100% dos cards |
-| **`FEAT-10`** | Melhoria | Botão dinâmico **"Marcar Tudo / Desmarcar Tudo"** no cabeçalho da **Checklist de Progresso** |
-| **`FIX-01`** | Correção | Atualização do destaque visual ativo nos filtros da **Matriz de Tecnologias** ao alternar categorias |
-| **`FEAT-12`** | UI / Design | Nova combinação tipográfica via Google Fonts para maior contraste e legibilidade técnica |
+- **Funcionalidades:** branches `feature/[nome]` partem de `feature/develop`, com Pull Request com destino `feature/develop` e merge obrigatório **Squash and merge**; a promoção para `main` se faz via `cherry-pick` dos commits consolidados, atualização do `CHANGELOG.md` e tag semântica `vX.Y.Z`.
+- **Correções:** branches `fix/[nome]`, `hotfix/[nome]` ou `docs/[nome]` partem de `main`, com Pull Request com destino `main` e merge **Squash and merge**; após o merge, atualizar o `CHANGELOG.md`, criar a tag na `main` e fazer `cherry-pick` do commit de correção de volta para `feature/develop`.
+
+Consulte [`WORKFLOW.md`](./WORKFLOW.md) para o diagrama oficial, a tabela resumo comparativa entre os dois fluxos e exemplos práticos de comandos Git.
+
+---
+
+## 🚀 Entregas da Release v1.1.0
+
+Todas as melhorias e correções da Release v1.1.0 já foram aplicadas e validadas na branch `feature/melhorias_v1`, estando prontas para lançamento oficial na release `v1.1.0`. O detalhamento completo, critérios de aceite e status de cada item estão no backlog técnico do projeto:
+
+| ID | Tipo | Entrega | Status |
+| :--- | :--- | :--- | :--- |
+| **`BUG-01` / `FEAT-09`** | Correção | Reativação e correção definitiva dos botões **"Copiar comando"** e **"Copiar configuração"** em 100% dos cards | ✅ Aplicado (v1.1.0) |
+| **`FEAT-10`** | Melhoria | Botão dinâmico **"Marcar Tudo / Desmarcar Tudo"** no cabeçalho da **Checklist de Progresso** | ✅ Aplicado (v1.1.0) |
+| **`FEAT-11`** | Correção | Destaque visual ativo nos filtros da **Matriz de Tecnologias** ao alternar categorias | ✅ Aplicado (v1.1.0) |
+| **`FEAT-13`** | UI / Design | Tipografia fluida e ajuste responsivo das badges de cabeçalho de seção | ✅ Aplicado (v1.1.0) |
+| **`FEAT-14`** | UI / Design | Acabamento visual e tipografia da **Checklist de Progresso** | ✅ Aplicado (v1.1.0) |
+| **`BUG-02`** | Correção | Indicador de expansão do card **"Requisitos do Sistema"** | ✅ Aplicado (v1.1.0) |
+| **`BUG-03`** | Correção | Navbar fixa no topo em viewports mobile | ✅ Aplicado (v1.1.0) |
 
 > 📋 **Acompanhe o detalhamento completo, critérios de aceite e status de cada item em [`specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md`](./specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md).**
 
