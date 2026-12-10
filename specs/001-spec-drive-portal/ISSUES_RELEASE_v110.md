@@ -20,7 +20,7 @@ A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
 
 ## Melhorias e Correções Planejadas (FEAT-09 a FEAT-12)
 
-### FEAT-09 — Correção definitiva e reativação dos botões "Copiar comando" e "Copiar configuração" — [PLANEJADO]
+### FEAT-09 — Correção definitiva e reativação dos botões "Copiar comando" e "Copiar configuração" — [CONCLUÍDO na branch `feature/melhorias_v1`]
 
 - **Prioridade:** Alta
 - **Arquivos Afetados:** `index.html`, `js/app.js`
@@ -33,14 +33,14 @@ A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
   - Nenhum erro de JavaScript no console ao carregar `index.html`;
   - Interface responsiva mantida (360px a 1920px+).
 
-### FEAT-10 — Botão "Marcar Tudo / Desmarcar Tudo" na Checklist de Progresso — [PLANEJADO]
+### FEAT-10 — Botão "Marcar Tudo / Desmarcar Tudo" na Checklist de Progresso — [CONCLUÍDO na branch `feature/melhorias_v1`]
 
 - **Prioridade:** Média
 - **Arquivos Afetados:** `index.html`, `css/styles.css`, `js/app.js`
 - **Contexto / Problema Observado:** Na seção **Checklist de Progresso** (`Progresso: X/9 comandos explorados`), o usuário precisa marcar ou desmarcar os 9 itens um a um, sem opção de alternar todos de uma vez.
-- **Especificação da Solução:** Adicionar um botão no **canto superior direito** do cabeçalho da Checklist de Progresso, alternando dinamicamente o rótulo e o estado:
-  - Quando nenhum ou apenas alguns itens estiverem marcados -> exibir **"Marcar Tudo"** e marcar todos os 9 checkboxes ao clicar;
-  - Quando todos os 9 itens estiverem marcados -> exibir **"Desmarcar Tudo"** e desmarcar todos os checkboxes ao clicar;
+- **Especificação da Solução:** Adicionar um botão no **canto superior direito** do cabeçalho da Checklist de Progresso, alternando dinamicamente o rótulo e o estado com paletas distintas do tema *Cyber Dark Electric Neon*:
+  - Quando nenhum ou apenas alguns itens estiverem marcados -> exibir **"Marcar Tudo"** (ciano neon `#00F0FF`, fundo `rgba(0, 240, 255, 0.08)`, borda `rgba(0, 240, 255, 0.35)`) e marcar todos os 9 checkboxes ao clicar;
+  - Quando todos os 9 itens estiverem marcados -> exibir **"Desmarcar Tudo"** (âmbar neon `#F59E0B` / `#FBBF24`, fundo `rgba(245, 158, 11, 0.10)`, borda `rgba(245, 158, 11, 0.4)`) e desmarcar todos os checkboxes ao clicar;
   - Sincronizar o texto do botão, o contador/percentual e o `localStorage` (chave `speckit_checklist_progress`) também quando o usuário marcar ou desmarcar itens individualmente.
 - **Critérios de Aceitação:**
   - Botão visível no canto superior direito do cabeçalho da Checklist de Progresso;
@@ -49,7 +49,7 @@ A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
   - Contador/percentual e `localStorage` são atualizados ao usar o botão e ao marcar/desmarcar itens individualmente;
   - Layout mantém-se responsivo em mobile (360px), sem estouro horizontal.
 
-### FEAT-11 — Correção do estado ativo nos filtros da Matriz de Tecnologias — [PLANEJADO]
+### FEAT-11 — Correção do estado ativo nos filtros da Matriz de Tecnologias — [CONCLUÍDO na branch `feature/melhorias_v1`]
 
 - **Prioridade:** Média
 - **Arquivos Afetados:** `js/app.js`, `css/styles.css`
@@ -74,15 +74,55 @@ A Release v1.0.0 foi finalizada na branch `feature/single-theme-release` com:
   - Alto contraste mantido em todos os estados de texto sobre fundo escuro;
   - Responsividade mobile-first preservada (360px a 1920px+).
 
+### FEAT-13 — Tipografia fluida e ajuste responsivo das badges de cabeçalho de seção — [CONCLUÍDO na branch `feature/melhorias_v1`]
+
+- **Prioridade:** Baixa
+- **Arquivos Afetados:** `index.html`, `css/styles.css`
+- **Contexto / Problema Observado:** As badges (pílulas) que acompanham os títulos das seções (ex.: `"Fluxo Spec Kit"`, `"Relevância da Combinação"`, `"P2"`, `"P3"`) usavam `font-size` fixo (`0.75rem`), o que provocava quebra excessiva de linhas e distorção visual em telas mobile (ex.: `360px`), além de um erro de grafia ("Relavância da Combinação").
+- **Especificação da Solução:** Aplicar tipografia fluida com `font-size: clamp(0.62rem, 2.2vw, 0.85rem)`, `line-height: 1.2`, `letter-spacing` reduzido e `padding` proporcional nas badges, garantindo `flex-shrink: 0` e `white-space: nowrap` para evitar estouro das bordas arredondadas. Alinhar verticalmente a badge com o título `<h2>` da seção (`align-items: center`) em resoluções de `360px` a `1440px+`. Corrigir a grafia "Relavância da Combinação" para "Relevância da Combinação".
+- **Critérios de Aceitação:**
+  - Texto da badge reduz suavemente conforme a largura da tela sem estourar as bordas arredondadas;
+  - Badge e título `<h2>` alinhados verticalmente (`align-items: center`) em desktop e mobile;
+  - Grafia corrigida para "Relevância da Combinação";
+  - Identidade visual *Cyber Dark Electric Neon* mantida (borda e texto ciano `#00F0FF`);
+  - Nenhuma quebra nas funcionalidades já validadas (FEAT-09 a FEAT-11, BUG-02 e BUG-03).
+
+### FEAT-14 — Acabamento visual e tipografia da Checklist de Progresso — [CONCLUÍDO na branch `feature/melhorias_v1`]
+
+- **Prioridade:** Baixa
+- **Arquivos Afetados:** `index.html`, `css/styles.css`
+- **Contexto / Problema Observado:** O card da Checklist de Progresso tinha o mesmo acabamento dos cards técnicos comuns, com itens de pequeno tamanho (`0.85rem`) e estado concluído destacado em vermelho (`--accent-alert`) de baixo contraste sobre o fundo escuro, prejudicando a legibilidade e a identidade de painel de acompanhamento.
+- **Especificação da Solução:** Envolver a Checklist de Progresso em um card glassmórfico (`rgba(10, 17, 32, 0.85)`, `border-radius`, `padding` confortável, `box-shadow` ambiente suave), diferenciado com acento duplo Ciano Neon (`#00F0FF`) + Verde Esmeralda Neon (`#10B981`), borda sutil em gradiente ciano/esmeralda translúcido, destaque no cabeçalho com título e contador, e micro-interação `:hover` nas linhas de item. Aumentar a tipografia dos rótulos dos comandos para `1rem` em desktop e `0.95rem` em mobile (`font-weight: 500`, espaçamento entre checkbox e texto). O estado marcado (`checked`) usa destaque claro em verde esmeralda neon (`#10B981`), substituindo o vermelho de baixo contraste por esmeralda/ciano-esmeralda legível sobre fundo escuro.
+- **Critérios de Aceitação:**
+  - Checklist de Progresso envolvida em card glassmórfico diferenciado dos cards técnicos comuns;
+  - Rótulos dos comandos em `1rem` (desktop) e `0.95rem` (mobile), `font-weight: 500`, espaçamento confortável entre checkbox e texto;
+  - Linhas de item com `padding`, separação sutil, transição suave e `:hover` com destaque de fundo translúcido;
+  - Estado `checked` destacado em verde esmeralda neon (`#10B981`), legível sobre fundo escuro, sem vermelho de baixo contraste;
+  - Cabeçalho com título, contador `Progresso: X/9` e botão `Marcar Tudo / Desmarcar Tudo` com destaque visual;
+  - Responsividade limpa entre `360px` e `1440px+`;
+  - Nenhuma quebra nas funcionalidades já validadas (FEAT-09 a FEAT-13, BUG-02 e BUG-03).
+
 ---
 
 ## 🐛 Bugs Registrados (v1.1.0)
 
-### BUG-01 — Falha intermitente nos botões "Copiar comando" e "Copiar configuração" nos cards — [PLANEJADO]
+### BUG-01 — Falha intermitente nos botões "Copiar comando" e "Copiar configuração" nos cards — [RESOLVIDO via FEAT-09 na branch `feature/melhorias_v1`]
 
 - **Severidade:** Média (UI / Usabilidade)
 - **Contexto:** Os botões de cópia não funcionam de forma consistente em todos os cards do portal. Como mitigação imediata na `v1.0.0`, os botões foram comentados no código-fonte (`index.html` e `js/app.js`) para não serem exibidos ao usuário, preservando a implementação original para reativação posterior.
 - **Vínculo de Resolução:** Será corrigido definitivamente na entrega da **`FEAT-09`** (restauração dos botões comentados e correção do binding de eventos com `navigator.clipboard.writeText(...)`).
+
+### BUG-02 — Indicador de expansão estático e sem contraste no card "Requisitos do Sistema" — [CORRIGIDO na branch `feature/melhorias_v1`]
+
+- **Severidade:** Baixa (UI / Usabilidade)
+- **Contexto:** O card colapsável "Requisitos do Sistema" (seção Guia de Instalação) exibia o texto "Clique para expandir" de forma estática, com tamanho pequeno (`0.7rem`), cor apagada (`--text-muted`) e sem alteração visual ao expandir ou fechar o card, deixando o usuário sem feedback claro do estado atual.
+- **Solução:** Refatorar o indicador em um componente toggle badge (chevron SVG + rótulo lado a lado) com cores distintas por estado: fechado em Ciano Neon (`#00F0FF`, fundo `rgba(0, 240, 255, 0.08)`, borda `rgba(0, 240, 255, 0.35)`) e aberto em Âmbar Neon (`#F59E0B`, fundo `rgba(245, 158, 11, 0.10)`, borda `rgba(245, 158, 11, 0.4)`), texto em `0.95rem` / `font-weight: 600`, rotação suave da seta e elevação/brilho no `:hover`. O texto alterna dinamicamente entre "Clique para expandir" (fechado) e "Clique para encolher" (aberto), sincronizado com o atributo `aria-expanded` via evento `toggle` do `<details>`.
+
+### BUG-03 — Navbar perde fixação no topo em viewports mobile — [CORRIGIDO na branch `feature/melhorias_v1`]
+
+- **Severidade:** Média (UI / Usabilidade)
+- **Contexto:** Em resoluções mobile, a barra de navegação superior (`header`) utilizava `position: sticky`, o que fazia com que ela deixasse de ficar fixa no topo da viewport e acompanhasse a rolagem da página em determinados tamanhos de tela, prejudicando a navegação constante.
+- **Solução:** Alterar o `header` de `position: sticky` para `position: fixed; top: 0; left: 0; right: 0; width: 100%;` com `z-index: 1000` (reaproveitando `var(--z-header)`, 2000), fundo escuro translúcido e `backdrop-filter: blur(16px)` do tema *Cyber Dark Electric Neon*, mantendo a fixação em 100% das resoluções (`360px` a `1440px+`). Adicionar `scroll-margin-top: 88px` às seções-âncora (`section[id]`) para compensar a altura exata da navbar (72px) e evitar que títulos de seção fiquem encobertos atrás da barra fixa ao navegar via links âncora, inclusive em `360px`. Ajustar `padding-top` do `<main>` para manter o conteúdo abaixo da navbar fixa.
 
 ---
 
