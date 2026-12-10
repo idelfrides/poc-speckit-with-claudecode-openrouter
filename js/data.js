@@ -183,12 +183,12 @@ const TECNOLOGIAS = [
     linkOficial: 'https://git-scm.com/',
     categoria: 'Controle de Versão'
   },
-  {
-    nome: 'Node.js',
-    versao: '20.x',
-    linkOficial: 'https://nodejs.org/',
-    categoria: 'Runtime JavaScript'
-  },
+  // {
+  //   nome: 'Node.js',
+  //   versao: '20.x',
+  //   linkOficial: 'https://nodejs.org/',
+  //   categoria: 'Runtime JavaScript'
+  // },
   {
     nome: 'HTML5',
     versao: '5.2',
@@ -209,9 +209,15 @@ const TECNOLOGIAS = [
   },
   {
     nome: 'GitHub Pages',
-    versao: '—',
+    versao: 'Hospedagem de sites em produção',
+    linkOficial: 'https://docs.github.com/pt/pages',
+    categoria: 'Hospedagem e deploy'
+  },
+  {
+    nome: 'GitHub',
+    versao: 'Hospedagem de código fonte do portal',
     linkOficial: 'https://github.com/',
-    categoria: 'Hospedagem'
+    categoria: 'Hospedagem e deploy'
   },
   {
     nome: 'Linux Ubuntu (jammy)',
