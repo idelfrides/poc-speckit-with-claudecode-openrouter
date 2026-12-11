@@ -14,7 +14,8 @@
 
   // ---------- Estado ----------
   let estado = {
-    comandosConcluidos: new Set() // IDs de comandos marcados no checklist
+    comandosConcluidos: new Set(), // IDs de comandos marcados no checklist
+    comandoAtivoId: null           // ID do comando aberto no card de detalhes do laboratório
   };
 
   // ---------- Referências DOM ----------
@@ -48,7 +49,9 @@
     configurarBarraProgresso();
     configurarRolagemSuave();
     configurarBtnTopo();
-    // configurarBotoesCopiar();
+    configurarBotoesCopiar();
+    configurarBotaoChecklistToggle();
+    configurarAccordionRequisitos();
     configurarRetryRateLimit();
     configurarEstadoAtivoNavbar();
     renderizarPaginaAutor();
@@ -129,35 +132,91 @@
     atualizar();
   }
 
-  // ---------- Botões "Copiar comando" com feedback visual (desativados temporariamente na v1.0.0 -- veja ISSUES_RELEASE_v110.md BUG-01) ----------
-  // function configurarBotoesCopiar() {
-  //   document.querySelectorAll('.copy-btn').forEach(btn => {
-  //     btn.addEventListener('click', () => {
-  //       const texto = btn.getAttribute('data-copy');
-  //       if (!texto) return;
-  //
-  //       navigator.clipboard
-  //         .writeText(texto)
-  //         .then(() => {
-  //           mostrarFeedbackCopia(btn);
-  //         })
-  //         .catch(() => {
-  //           // Fallback silencioso: contexto não seguro (sem HTTPS), não quebra a interface
-  //           mostrarFeedbackCopia(btn, true);
-  //         });
-  //     });
-  //   });
-  // }
+  // ---------- Botões "Copiar comando" com feedback visual (FEAT-09 / BUG-01) ----------
+  function configurarBotoesCopiar() {
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const texto = btn.getAttribute('data-copy');
+        if (!texto) return;
 
-  function mostrarFeedbackCopia(btn, fallback = false) {
-    const textoOriginal = btn.textContent;
-    btn.textContent = fallback ? 'Sem acesso à área de transferência' : 'Copiado!';
+        copiarTextoParaClipboard(texto).then(() => {
+          mostrarFeedbackCopia(btn);
+          mostrarToastCopia();
+        });
+      });
+    });
+  }
+
+  function copiarTextoParaClipboard(texto) {
+    // Contexto seguro (HTTPS) e API moderna disponível: usa navigator.clipboard
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(texto);
+    }
+
+    // Fallback para contextos não seguros (HTTP / file://) ou quando a API está indisponível
+    return new Promise((resolve) => {
+      const textarea = document.createElement('textarea');
+      textarea.value = texto;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '0';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        textarea.setSelectionRange(0, 99999);
+      } catch (e) {
+        // setSelectionRange pode falhar em alguns navegadores; não é crítico
+      }
+      let sucesso = false;
+      try {
+        sucesso = document.execCommand('copy');
+      } catch (e) {
+        sucesso = false;
+      } finally {
+        document.body.removeChild(textarea);
+      }
+      if (sucesso) {
+        resolve();
+      } else {
+        resolve(); // não rejeita: não quebra a interface nem o feedback visual
+      }
+    });
+  }
+
+  function mostrarFeedbackCopia(btn) {
+    const tooltipOriginal = btn.getAttribute('data-tooltip') || 'Copiar comando';
+    btn.setAttribute('data-tooltip', 'Copiado!');
     btn.classList.add('copied');
 
     setTimeout(() => {
-      btn.textContent = textoOriginal;
+      btn.setAttribute('data-tooltip', tooltipOriginal);
       btn.classList.remove('copied');
-    }, fallback ? 3500 : 2000);
+    }, 2000);
+  }
+
+  function mostrarToastCopia() {
+    let toast = document.getElementById('toast-copia');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'toast-copia';
+      toast.setAttribute('aria-live', 'polite');
+      toast.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = '';
+    const msg = document.createElement('span');
+    msg.className = 'toast-msg';
+    msg.textContent = 'Comando copiado para a área de transferência!';
+    toast.appendChild(msg);
+    toast.classList.add('show');
+
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2200);
   }
 
   // ---------- Renderizar fluxo de 9 comandos ----------
@@ -235,6 +294,9 @@
     const comando = SPECKIT_DATA.COMANDOS_SPECKIT.find(c => c.id === cmdId);
     if (!comando) return;
 
+    // Rastreia o comando ativo no card de detalhes (para sincronização bidirecional)
+    estado.comandoAtivoId = cmdId;
+
     // Renderiza detalhes
     const concluido = estado.comandosConcluidos.has(cmdId);
     const checkboxChecked = concluido ? 'checked' : '';
@@ -307,12 +369,26 @@
     }
     salvarProgresso();
     renderizarChecklist();
-    // Re-renderiza detalhe se estiver visível
-    const chk = document.querySelector(`#chk-${cmdId}`);
-    if (chk) {
-      const label = chk.nextElementSibling;
+    // Sincroniza o checkbox do card de detalhes do comando ativo e o diagrama do fluxo
+    sincronizarCardAtivo(cmdId);
+  }
+
+  function sincronizarCardAtivo(cmdId) {
+    const alvo = cmdId || estado.comandoAtivoId;
+    if (!alvo) return;
+
+    const concluido = estado.comandosConcluidos.has(alvo);
+
+    // Atualiza o checkbox "Marcar como explorado" do card de detalhes, se estiver visível
+    const chkCard = document.querySelector(`#chk-${alvo}`);
+    if (chkCard) {
+      chkCard.checked = concluido;
+      const label = chkCard.nextElementSibling;
       if (label) label.classList.toggle('checked', concluido);
     }
+
+    // Re-destaca o passo correspondente no diagrama do pipeline SDD
+    destacarPassoFluxo(alvo);
   }
 
   function renderizarChecklist() {
@@ -351,6 +427,90 @@
         alternarChecklist(cmdId, chk.checked);
       });
     });
+
+    // Sincroniza o botão Marcar Tudo / Desmarcar Tudo com o estado atual
+    const btnToggle = document.getElementById('btn-checklist-toggle');
+    if (btnToggle) {
+      const todosMarcados = total > 0 && estado.comandosConcluidos.size === total;
+      const spanTexto = btnToggle.querySelector('.toggle-texto');
+      if (spanTexto) {
+        spanTexto.textContent = todosMarcados ? 'Desmarcar Tudo' : 'Marcar Tudo';
+      }
+      btnToggle.setAttribute('data-estado', todosMarcados ? 'desmarcar' : 'marcar');
+      btnToggle.setAttribute(
+        'aria-label',
+        todosMarcados ? 'Desmarcar todos os itens da checklist' : 'Marcar todos os itens da checklist'
+      );
+    }
+  }
+
+  // ---------- Botão Marcar Tudo / Desmarcar Tudo da Checklist (FEAT-10) ----------
+  function configurarBotaoChecklistToggle() {
+    const btn = document.getElementById('btn-checklist-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', alternarTudoChecklist);
+  }
+
+  function alternarTudoChecklist() {
+    const comandos = SPECKIT_DATA.COMANDOS_SPECKIT;
+    const total = comandos.length;
+    const todosMarcados = total > 0 && estado.comandosConcluidos.size === total;
+
+    if (todosMarcados) {
+      estado.comandosConcluidos = new Set();
+    } else {
+      comandos.forEach(cmd => estado.comandosConcluidos.add(cmd.id));
+    }
+
+    salvarProgresso();
+    renderizarChecklist();
+    // Sincroniza o card de detalhes do comando ativo e o diagrama do fluxo
+    sincronizarCardAtivo();
+    mostrarToastChecklist(!todosMarcados);
+  }
+
+  function mostrarToastChecklist(marcados) {
+    let toast = document.getElementById('toast-copia');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'toast-copia';
+      toast.setAttribute('aria-live', 'polite');
+      toast.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = '';
+    const msg = document.createElement('span');
+    msg.className = 'toast-msg';
+    msg.textContent = marcados
+      ? 'Todos os itens da checklist foram marcados!'
+      : 'Checklist reiniciada!';
+    toast.appendChild(msg);
+    toast.classList.add('show');
+
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2200);
+  }
+
+  // ---------- Card colapsável "Requisitos do Sistema" — indicador de expansão (BUG-02) ----------
+  function configurarAccordionRequisitos() {
+    const details = document.querySelector('.sys-req-accordion');
+    const hint = document.getElementById('sys-req-hint');
+    const summary = details ? details.querySelector('.sys-req-summary') : null;
+    if (!details || !hint || !summary) return;
+
+    function atualizarEstado() {
+      const aberto = details.open;
+      hint.textContent = aberto ? 'Clique para encolher' : 'Clique para expandir';
+      const toggle = details.querySelector('.sys-req-toggle');
+      if (toggle) toggle.setAttribute('data-estado', aberto ? 'aberto' : 'fechado');
+      summary.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    }
+
+    details.addEventListener('toggle', atualizarEstado);
+    // Define o estado inicial no carregamento da página
+    atualizarEstado();
   }
 
   // ---------- Fallback: limpeza de localStorage ----------
@@ -764,28 +924,49 @@ function renderizarPaginaAutor() {
     const tecnologias = SPECKIT_DATA.TECNOLOGIAS;
     const categorias = [...new Set(tecnologias.map(t => t.categoria))];
 
-    // Filtros de categoria
-    els.techFilters.innerHTML = `
-      <button class="tech-filter active" data-categoria="todos">Todos</button>
-      ${categorias
-        .map(
-          cat =>
-            `<button class="tech-filter" data-categoria="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
-        )
-        .join('')
-      }
-    `;
+    // Renderiza os botões de filtro apenas uma vez (no primeiro carregamento).
+    // Isso evita recriar o innerHTML a cada clique — que era a causa do bug:
+    // o botão "Todos" voltava a ficar marcado porque o HTML era regenerado
+    // com a classe `active` sempre nele.
+    if (els.techFilters.querySelectorAll('.tech-filter').length === 0) {
+      els.techFilters.innerHTML = `
+        <button class="tech-filter active" data-categoria="todos" aria-pressed="true">Todos</button>
+        ${categorias
+          .map(
+            cat =>
+              `<button class="tech-filter" data-categoria="${escapeHtml(cat)}" aria-pressed="false">${escapeHtml(cat)}</button>`
+          )
+          .join('')
+        }
+      `;
+    }
 
+    // Vincula o listener de clique a cada botão de filtro (feito uma única vez).
     els.techFilters.querySelectorAll('.tech-filter').forEach(btn => {
       btn.addEventListener('click', () => {
-        els.techFilters.querySelectorAll('.tech-filter').forEach(b => b.classList.remove('active'));
+        // Remove o destaque ativo de TODOS os botões (incluindo "Todos")
+        els.techFilters.querySelectorAll('.tech-filter').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        // Aplica o destaque exclusivamente ao botão selecionado
         btn.classList.add('active');
-        renderizarTecnologias(btn.getAttribute('data-categoria'));
+        btn.setAttribute('aria-pressed', 'true');
+        // Renderiza apenas os cards da categoria selecionada
+        renderizarCardsTecnologias(btn.getAttribute('data-categoria'));
       });
     });
 
-    // Renderiza cards
-    const filtradas = filtro === 'todos' ? tecnologias : tecnologias.filter(t => t.categoria === filtro);
+    // Renderiza os cards conforme o filtro inicial/requestado
+    renderizarCardsTecnologias(filtro);
+  }
+
+  function renderizarCardsTecnologias(filtro) {
+    const tecnologias = SPECKIT_DATA.TECNOLOGIAS;
+    const filtradas =
+      filtro === 'todos' || !filtro
+        ? tecnologias
+        : tecnologias.filter(t => t.categoria === filtro);
     els.techGrid.innerHTML = filtradas
       .map(
         t => `

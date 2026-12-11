@@ -159,7 +159,7 @@ a:hover {
 
 /* ---------- Header e Navegação ---------- */
 header {
-  position: sticky;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
@@ -357,6 +357,9 @@ section {
   animation: fade-in-up 0.6s ease both;
   position: relative;
   z-index: 1;
+  /* Compensa a navbar fixa (72px) para que títulos de seção não fiquen encobertos
+     ao navegar via links âncora, em todas as resoluções (360px a 1920px+). */
+  scroll-margin-top: 88px;
 }
 
 @keyframes fade-in-up {
@@ -416,18 +419,24 @@ p {
   align-items: center;
   gap: 10px;
   margin-bottom: 1.5rem;
+  flex-wrap: wrap;
 }
 
 .section-title .badge {
-  font-size: 0.75rem;
+  font-size: clamp(0.62rem, 2.2vw, 0.85rem);
+  line-height: 1.2;
   font-weight: 700;
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-badge);
   background: rgba(0, 240, 255, 0.1);
   border: 1px solid var(--accent-primary);
   color: var(--accent-primary);
-  letter-spacing: 1px;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-align: center;
+  min-width: 0;
 }
 
 /* ---------- Cartões ---------- */
@@ -476,6 +485,19 @@ p {
   width: 100%;
 }
 
+.card-header.has-copy-btn {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (max-width: 639px) {
+  .card-header.has-copy-btn {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 @media (min-width: 640px) {
   .card-header {
     flex-direction: row;
@@ -517,32 +539,187 @@ p {
   word-break: break-word;
 }
 
+/* ---------- Botão de cópia (ícone SVG) — Tema Cyber Dark Electric Neon ---------- */
 .copy-btn {
-  background: var(--bg-elevated-dark);
-  /* border: 1px solid rgba(255, 255, 255, 0.05); */
-  border: 2px solid rgba(16, 185, 129, 0.3);
-  color: var(--text-primary);
-  padding: 0.25rem 0.5rem;
-  border-radius: var(--radius-tag);
-  font-size: 0.75rem;
-  font-family: var(--font-sans);
-  cursor: pointer;
-  transition: var(--transition);
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--bg-elevated-dark);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: var(--text-secondary);
+  border-radius: var(--radius-tag);
+  cursor: pointer;
+  transition: var(--transition);
+  padding: 0;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.copy-btn svg.copy-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: var(--transition);
+  pointer-events: none;
+}
+
+.copy-btn svg.copy-icon--check {
+  display: none;
+  stroke: var(--accent-secondary);
+  stroke-width: 2;
+  pointer-events: none;
 }
 
 .copy-btn:hover {
-  background: var(--accent-primary);
-  color: var(--bg-canvas);
-  transform: var(--hover-scale);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: rgba(0, 240, 255, 0.1);
   box-shadow: 0 0 14px var(--shadow-glow);
+  transform: translateY(-2px);
 }
 
+.copy-btn:hover svg.copy-icon {
+  stroke: var(--accent-primary);
+}
+
+/* Estado "copiado" — ícone check verde esmeralda e tooltip "Copiado!" */
 .copy-btn.copied {
-  background: var(--accent-alert);
+  border-color: var(--accent-secondary);
+  background: var(--accent-secondary);
   color: var(--bg-canvas);
+  box-shadow: 0 0 18px var(--shadow-glow-accent);
+}
+
+.copy-btn.copied svg.copy-icon {
+  display: none;
+}
+
+.copy-btn.copied svg.copy-icon--check {
+  display: block;
+  stroke: var(--bg-canvas);
+}
+
+/* Tooltip animado via pseudo-elemento ::after (attr data-tooltip) */
+.copy-btn[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-primary);
+  border-radius: var(--radius-tag);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: var(--z-modal);
+}
+
+.copy-btn[data-tooltip]:hover::after,
+.copy-btn[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.copy-btn.copied[data-tooltip]::after {
+  content: "Copiado!";
+  color: var(--accent-secondary);
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 12px var(--shadow-glow-accent);
+}
+
+/* ---------- Posicionamento dos botões de cópia ---------- */
+
+/* Card com 1 bloco: botão no cabeçalho do card (canto superior direito) */
+.card-header.has-copy-btn {
+  gap: 0;
+}
+
+/* Card com múltiplos blocos: cada caixa de comando tem seu botão à direita interna */
+.code-block {
+  position: relative;
+}
+
+.code-block.has-copy-btn {
+  padding-right: 46px;
+}
+
+.copy-btn--block {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+}
+
+/* ---------- Toast flutuante de confirmação ---------- */
+#toast-copia {
+  position: fixed;
+  top: 84px;
+  right: 24px;
+  z-index: 2100;
+  background: var(--bg-surface);
+  border: 1px solid var(--accent-secondary);
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-card);
+  box-shadow: 0 0 20px var(--shadow-glow-accent);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#toast-copia.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (max-width: 767px) {
+  #toast-copia {
+    top: 84px;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -12px);
+    max-width: 92%;
+    width: auto;
+  }
+
+  #toast-copia.show {
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ---------- Responsividade: cópia oculta em smartphones, visível a partir de tablet ---------- */
+@media (max-width: 767px) {
+  .copy-btn {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .copy-btn {
+    display: inline-flex !important;
+  }
 }
 
 .env-var {
@@ -705,10 +882,11 @@ a.btn-primary:focus-visible {
   text-align: center;
   padding: 3rem 1rem;
   margin-bottom: 3rem;
+  margin-top: 4rem;
   background: var(--bg-surface);
-  border: 1px solid rgba(0, 240, 255, 0.22);
+  border: 4px solid rgba(0, 240, 255, 0.22);
   border-radius: var(--radius-card);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02);
+  box-shadow: 5px 5px 24px rgba(0, 240, 255, 0.20), inset 5px 5px 12px rgba(16, 185, 129, 0.20);
   transition: var(--transition);
 }
 
@@ -961,34 +1139,209 @@ a.btn-primary:focus-visible {
   margin-bottom: 0.75rem;
 }
 
+/* ---------- Card Painel de Progresso (FEAT-14) ---------- */
+.checklist-progress.progress-panel {
+  background: rgba(10, 17, 32, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.12), inset 0 0 12px rgba(16, 185, 129, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.checklist-progress.progress-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  pointer-events: none;
+}
+
+.checklist-progress.progress-panel .checklist-header {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.checklist-progress.progress-panel .checklist-header h4 {
+  color: var(--accent-primary);
+  margin-bottom: 0;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.checklist-progress.progress-panel .btn-checklist-toggle {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-badge);
+  background: var(--bg-canvas);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.checklist-progress.progress-panel .btn-checklist-toggle:hover {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  box-shadow: 0 0 16px var(--shadow-glow);
+}
+
+/* Estado "Desmarcar Tudo" — Âmbar Neon dentro do painel de progresso (especificidade suficiente para não ser sobrescrito) */
+.checklist-progress.progress-panel .btn-checklist-toggle[data-estado="desmarcar"] {
+  background: transparent;
+  border-color: var(--accent-warning);
+  color: var(--accent-warning);
+  box-shadow: none;
+}
+
+.checklist-progress.progress-panel .btn-checklist-toggle[data-estado="desmarcar"]:hover {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: var(--accent-warning);
+  color: var(--accent-warning);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
+}
+
+/* Linha de item da checklist com hover e separação sutil */
 .checklist-item {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.5rem 0;
+  padding: 0.6rem 0.75rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: var(--transition);
+  border-radius: var(--radius-tag);
+  margin: 0.15rem 0;
 }
 
 .checklist-item:last-child {
   border-bottom: none;
 }
 
+.checklist-item:hover {
+  background: rgba(0, 240, 255, 0.04);
+}
+
 .checklist-item input[type="checkbox"] {
   width: 1.125rem;
   height: 1.125rem;
-  accent-color: var(--accent-primary);
+  accent-color: var(--accent-secondary);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .checklist-item label {
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: 1rem;
+  font-weight: 500;
   cursor: pointer;
+  flex: 1;
+  line-height: 1.3;
+}
+
+@media (max-width: 767px) {
+  .checklist-item label {
+    font-size: 0.95rem;
+  }
 }
 
 .checklist-item label.checked {
-  color: var(--accent-alert);
-  text-decoration: line-through;
+  color: var(--accent-secondary);
+  text-decoration: none;
+}
+
+.checklist-item label.checked::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: var(--accent-secondary);
+  bottom: 0.15rem;
+  left: 0;
+  opacity: 0.35;
+}
+
+/* ---------- Botão Marcar Tudo / Desmarcar Tudo da Checklist (FEAT-10) ---------- */
+.checklist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-checklist-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-tag);
+  border: 1px solid var(--accent-primary);
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.btn-checklist-toggle svg.toggle-icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.btn-checklist-toggle svg.toggle-icon--clear {
+  display: none;
+}
+
+.btn-checklist-toggle:hover {
+  box-shadow: 0 0 14px var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+/* Estado "Desmarcar Tudo" — tom neutro/magenta suave para diferenciar a ação de limpeza */
+.btn-checklist-toggle[data-estado="desmarcar"] {
+  background: transparent;
+  border-color: var(--accent-warning);
+  color: var(--accent-warning);
+  box-shadow: none;
+}
+
+.btn-checklist-toggle[data-estado="desmarcar"]:hover {
+  background: rgba(245, 158, 11, 0.1);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.3);
+}
+
+.btn-checklist-toggle[data-estado="desmarcar"] svg.toggle-icon {
+  display: none;
+}
+
+.btn-checklist-toggle[data-estado="desmarcar"] svg.toggle-icon--clear {
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .checklist-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .btn-checklist-toggle {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 .rate-limit-msg {
@@ -1236,20 +1589,73 @@ section > * {
   font-weight: 700;
 }
 
-.sys-req-summary .sys-req-chevron {
-  font-size: 0.9rem;
+.sys-req-summary .sys-req-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-badge);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  transition: var(--transition);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+/* Estado fechado — Ciano Neon */
+.sys-req-toggle[data-estado="fechado"] {
+  background: rgba(0, 240, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.35);
   color: var(--accent-primary);
+}
+
+.sys-req-toggle[data-estado="fechado"]:hover {
+  background: rgba(0, 240, 255, 0.16);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 14px var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+/* Estado aberto — Âmbar Neon */
+.sys-req-toggle[data-estado="aberto"] {
+  background: rgba(245, 158, 11, 0.10);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: var(--accent-warning);
+}
+
+.sys-req-toggle[data-estado="aberto"]:hover {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: var(--accent-warning);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+  transform: translateY(-1px);
+}
+
+.sys-req-toggle .sys-req-hint {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: currentColor;
+}
+
+.sys-req-toggle .sys-req-chevron {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
   transition: transform var(--transition);
-  display: inline-block;
 }
 
-.sys-req-summary .sys-req-hint {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-}
-
-details[open] > .sys-req-summary .sys-req-chevron {
+/* Rotação da seta quando o <details> está aberto */
+details[open] > .sys-req-summary .sys-req-toggle .sys-req-chevron {
   transform: rotate(180deg);
+}
+
+.sys-req-summary::-webkit-details-marker {
+  display: none;
 }
 
 .sys-req-body {

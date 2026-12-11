@@ -43,6 +43,13 @@ O `.gitignore` na raiz protege: `EXPERIMENTS/`, `.gitignore` (local), `.claude/s
 - Respeite sempre os artefatos gerados em `.specify/` (`constitution.md`, `spec.md`, `plan.md`, `tasks.md`).
 - Ao executar `/speckit-implement`, avance de forma incremental (uma fase/tarefa por vez) para preservar o limite de tokens e manter a qualidade do código.
 
+## Convenção de Branches e Pull Requests
+
+O projeto adota o fluxo de branches documentado em [`WORKFLOW.md`](./WORKFLOW.md):
+
+- **Funcionalidades:** branches `feature/[nome]` partem de `feature/develop`, com Pull Request com destino `feature/develop` e merge obrigatório **Squash and merge**; a promoção para `main` se faz via `cherry-pick` dos commits consolidados, atualização do `CHANGELOG.md` e tag semântica `vX.Y.Z`.
+- **Correções:** branches `fix/[nome]`, `hotfix/[nome]` ou `docs/[nome]` partem de `main`, com Pull Request com destino `main` e merge **Squash and merge**; após o merge, atualizar o `CHANGELOG.md`, criar a tag na `main` e fazer `cherry-pick` do commit de correção de volta para `feature/develop`.
+
 ## Regras Consolidadas e Correções Invioláveis (Não Regredir)
 
 As regras abaixo são permanentes e não devem ser revertidas sob qualquer hipótese:
