@@ -7,13 +7,27 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ---
 
-## [Unreleased]
+## [1.1.0] - 2026-12-11
 
-### Planejado para v1.1.0 (`ISSUES_RELEASE_v110.md`)
-- **`BUG-01` / `FEAT-09`:** Reativação e correção definitiva dos botões **"Copiar comando"** e **"Copiar configuração"** em 100% dos cards.
-- **`FEAT-10`:** Botão dinâmico **"Marcar Tudo / Desmarcar Tudo"** no cabeçalho da **Checklist de Progresso**.
-- **`FIX-01`:** Correção do destaque visual ativo nos filtros da **Matriz de Tecnologias** ao alternar categorias.
-- **`FEAT-12`:** Nova combinação tipográfica via Google Fonts para maior contraste e legibilidade técnica.
+### Added
+- **Botões inteligentes de cópia de comandos (`FEAT-09`):** Ícone vetorial no tema *Cyber Dark Electric Neon* com tooltip dinâmico (`Copiar comando` / `Copiar configuração`), feedback visual de confirmação (`Copiado!`) e exibição responsiva habilitada a partir de tablets e notebooks (`>= 768px`), posicionado no topo direito em cards de comando único e na extremidade direita de cada bloco em cards multi-comando.
+- **Ação em lote na Checklist de Progresso (`FEAT-10`):** Botão dinâmico **`Marcar Tudo`** (Ciano Neon) e **`Desmarcar Tudo`** (Âmbar Neon) com persistência no `localStorage`.
+- **Documentação de fluxo de desenvolvimento (`WORKFLOW.md`):** Formalização do fluxo de branches (`feature/develop` para features, `main` para correções e `release/*`), regras de `Squash and merge`, sincronização via `cherry-pick` e checklist de consolidação da release.
+
+### Changed
+- **Visual e tipografia da Checklist de Progresso (`FEAT-14`):** Novo acabamento glassmórfico diferenciado para o painel de progresso e aumento do tamanho da fonte dos itens para facilitar a leitura.
+- **Tipografia fluida nas badges de seção (`FEAT-13`):** Ajuste responsivo via `clamp()` nas pílulas identificadoras das seções para evitar quebras excessivas de linha em smartphones, além da correção ortográfica em `"RELEVÂNCIA DA COMBINAÇÃO"`.
+- **Refinamentos gerais de interface e ativos (`FEAT-11`):** Ajustes visuais de estilo, atualização do caminho do logotipo, referências de URL da `v1.0.0` e atualização do `README.md` com o status das entregas da `v1.1.0`.
+
+### Fixed
+- **Captura e fallback da área de transferência (`BUG-01` / `FEAT-09`):** Correção do clique no ícone SVG e implementação de fallback seguro para garantir que a cópia funcione em 100% dos cards e ambientes (HTTPS e local).
+- **Sincronização bidirecional da checklist (`FEAT-10`):** O checkbox *"Marcar como explorado"* dentro do card de comando selecionado agora reflete imediatamente as ações executadas pelo botão **Marcar Tudo / Desmarcar Tudo**.
+- **Posicionamento das notificações toast:** Alerta de confirmação reposicionado para a parte superior da tela, evitando sobreposição na área inferior.
+- **Alternância de estado nos Requisitos do Sistema (`BUG-02`):** O indicador do acordeão agora alterna texto e cor conforme o estado (`Clique para expandir` em Ciano Neon ↔ `Clique para encolher` em Âmbar Neon).
+- **Barra de navegação fixa no mobile (`BUG-03`):** Correção do posicionamento da `navbar` para permanecer sempre fixa no topo da tela em todas as resoluções (`360px` a `1440px+`).
+
+### Removed
+- **Limpeza de diretórios e arquivos obsoletos:** Remoção das pastas legadas de *design systems* (`design-system-*`) e de arquivos temporários não utilizados no portal.
 
 ---
 
@@ -33,4 +47,5 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 - **`BUG-01` (Mitigação Temporária):** Comentados os botões *"Copiar comando"* e *"Copiar configuração"* no `index.html` devido a falha intermitente de cópia em parte dos cards, preservando a integridade visual da interface até a correção definitiva na `v1.1.0`.
 
 [Unreleased]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/compare/v1.0.0...HEAD
+[1.1.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/2
 [1.0.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/1
